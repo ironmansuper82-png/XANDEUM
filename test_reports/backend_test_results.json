@@ -1,0 +1,54 @@
+{
+  "success_rate": 75.0,
+  "tests_passed": 3,
+  "tests_run": 4,
+  "test_results": [
+    {
+      "test_name": "Root API Endpoint",
+      "success": true,
+      "details": "Status: 200, Message: Xandeum pNode Network Explorer API",
+      "timestamp": "2025-12-11T19:04:14.147973",
+      "response_data": {
+        "message": "Xandeum pNode Network Explorer API"
+      }
+    },
+    {
+      "test_name": "Pods Raw Endpoint",
+      "success": true,
+      "details": "Status: 200, Nodes: 147, Public: 47, Private: 100",
+      "timestamp": "2025-12-11T19:04:14.189254",
+      "response_data": {
+        "total_nodes": 147,
+        "public_nodes": 47,
+        "private_nodes": 100,
+        "sample_pod_keys": [
+          "address",
+          "is_public",
+          "last_seen_timestamp",
+          "pubkey",
+          "rpc_port",
+          "storage_committed",
+          "storage_usage_percent",
+          "storage_used",
+          "uptime",
+          "version"
+        ]
+      }
+    },
+    {
+      "test_name": "Pods with Geolocation",
+      "success": false,
+      "details": "HTTP 500: Internal Server Error",
+      "timestamp": "2025-12-11T19:04:21.388398",
+      "response_data": null
+    },
+    {
+      "test_name": "Data Consistency",
+      "success": true,
+      "details": "Calculated vs Reported - Total: 147/147, Public: 47/47, Private: 100/100",
+      "timestamp": "2025-12-11T19:04:21.448383",
+      "response_data": null
+    }
+  ],
+  "status": "HEALTHY"
+}

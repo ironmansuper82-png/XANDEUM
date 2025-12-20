@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark Neon Web3 Theme */
+    --background: 240 20% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 20% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 20% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 180 100% 50%;
+    --primary-foreground: 240 20% 4%;
+    --secondary: 280 100% 65%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 160 100% 50%;
+    --accent-foreground: 240 20% 4%;
+    --muted: 240 15% 12%;
+    --muted-foreground: 240 10% 55%;
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 15% 15%;
+    --input: 240 15% 15%;
+    --ring: 180 100% 50%;
+    --chart-1: 180 100% 50%;
+    --chart-2: 160 100% 50%;
+    --chart-3: 280 100% 65%;
+    --chart-4: 45 100% 55%;
+    --chart-5: 320 100% 60%;
+    --radius: 0.75rem;
+    
+    /* Neon Colors */
+    --neon-cyan: #00ffff;
+    --neon-green: #00ff88;
+    --neon-purple: #a855f7;
+    --neon-pink: #ff00ff;
+    --neon-blue: #00a8ff;
+    --neon-orange: #ff8800;
+    --neon-red: #ff3366;
+    --neon-yellow: #ffff00;
+    
+    /* Surface Colors */
+    --surface-1: #0a0a0f;
+    --surface-2: #0f0f18;
+    --surface-3: #151520;
+    --surface-4: #1a1a28;
+    --surface-border: #252535;
+  }
+
+  .dark {
+    --background: 240 20% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 20% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 20% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 180 100% 50%;
+    --primary-foreground: 240 20% 4%;
+    --secondary: 280 100% 65%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 160 100% 50%;
+    --accent-foreground: 240 20% 4%;
+    --muted: 240 15% 12%;
+    --muted-foreground: 240 10% 55%;
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 15% 15%;
+    --input: 240 15% 15%;
+    --ring: 180 100% 50%;
+  }
+
+  /* Light mode - Web3 style stays dark */
+  .light {
+    --background: 240 15% 8%;
+    --foreground: 0 0% 98%;
+    --card: 240 15% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 15% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 180 100% 50%;
+    --primary-foreground: 240 20% 4%;
+    --secondary: 280 100% 65%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 12% 15%;
+    --muted-foreground: 240 8% 60%;
+    --border: 240 12% 18%;
+    --input: 240 12% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+    background: linear-gradient(180deg, #050508 0%, #0a0a12 50%, #08080f 100%);
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background: rgba(0, 255, 255, 0.3);
+    color: #fff;
+  }
+}
+
+@layer utilities {
+  .font-outfit {
+    font-family: 'Outfit', sans-serif;
+  }
+  
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Neon Card Styles */
+  .neon-card {
+    @apply relative overflow-hidden rounded-xl;
+    background: linear-gradient(135deg, rgba(15, 15, 24, 0.9) 0%, rgba(10, 10, 18, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .neon-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+  }
+
+  .neon-card-cyan {
+    border-color: rgba(0, 255, 255, 0.15);
+    box-shadow: 
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 0 40px rgba(0, 255, 255, 0.05),
+      inset 0 1px 0 rgba(0, 255, 255, 0.1);
+  }
+
+  .neon-card-purple {
+    border-color: rgba(168, 85, 247, 0.15);
+    box-shadow: 
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 0 40px rgba(168, 85, 247, 0.05),
+      inset 0 1px 0 rgba(168, 85, 247, 0.1);
+  }
+
+  .neon-card-green {
+    border-color: rgba(0, 255, 136, 0.15);
+    box-shadow: 
+      0 4px 24px rgba(0, 0, 0, 0.4),
+      0 0 40px rgba(0, 255, 136, 0.05),
+      inset 0 1px 0 rgba(0, 255, 136, 0.1);
+  }
+
+  /* Glowing Text */
+  .text-glow-cyan {
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5), 0 0 30px rgba(0, 255, 255, 0.3);
+  }
+
+  .text-glow-purple {
+    color: #a855f7;
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.5), 0 0 30px rgba(168, 85, 247, 0.3);
+  }
+
+  .text-glow-green {
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5), 0 0 30px rgba(0, 255, 136, 0.3);
+  }
+
+  /* Neon Borders */
+  .neon-border-cyan {
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1), inset 0 0 15px rgba(0, 255, 255, 0.05);
+  }
+
+  .neon-border-purple {
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.1), inset 0 0 15px rgba(168, 85, 247, 0.05);
+  }
+
+  /* Dense Table Styles */
+  .dense-table {
+    @apply w-full text-sm;
+  }
+
+  .dense-table th {
+    @apply text-left py-2 px-3 text-xs font-semibold uppercase tracking-wider;
+    color: rgba(255, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .dense-table td {
+    @apply py-2.5 px-3;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  .dense-table tbody tr {
+    @apply transition-all duration-150;
+  }
+
+  .dense-table tbody tr:hover {
+    background: rgba(0, 255, 255, 0.03);
+  }
+
+  .dense-table tbody tr:hover td {
+    border-bottom-color: rgba(0, 255, 255, 0.1);
+  }
+
+  /* Entity Badges */
+  .entity-badge {
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .entity-badge-public {
+    background: rgba(0, 255, 255, 0.1);
+    border-color: rgba(0, 255, 255, 0.2);
+    color: #00ffff;
+  }
+
+  .entity-badge-private {
+    background: rgba(168, 85, 247, 0.1);
+    border-color: rgba(168, 85, 247, 0.2);
+    color: #a855f7;
+  }
+
+  .entity-badge-active {
+    background: rgba(0, 255, 136, 0.1);
+    border-color: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+  }
+
+  .entity-badge-warning {
+    background: rgba(255, 136, 0, 0.1);
+    border-color: rgba(255, 136, 0, 0.2);
+    color: #ff8800;
+  }
+
+  /* Progress Bars */
+  .neon-progress {
+    @apply h-1.5 rounded-full overflow-hidden;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .neon-progress-bar {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+
+  /* Stat Cards */
+  .stat-card {
+    @apply relative p-4 rounded-xl overflow-hidden;
+    background: linear-gradient(135deg, rgba(15, 15, 24, 0.8) 0%, rgba(10, 10, 18, 0.9) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--stat-color, #00ffff);
+    box-shadow: 0 0 20px var(--stat-color, #00ffff);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Animations */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 5px currentColor, 0 0 10px currentColor; }
+    50% { box-shadow: 0 0 15px currentColor, 0 0 25px currentColor; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes scan-line {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Grid Pattern Background */
+  .grid-pattern {
+    background-image: 
+      linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Noise Texture */
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.015;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  /* Label styles */
+  .label-text {
+    @apply font-inter font-medium uppercase tracking-widest text-[10px];
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  .metric-value {
+    @apply font-mono font-semibold tracking-tight;
+  }
+}

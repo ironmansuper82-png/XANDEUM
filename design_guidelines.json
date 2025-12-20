@@ -1,0 +1,92 @@
+{
+  "brand_identity": {
+    "name": "Xandeum Network Explorer",
+    "archetype": "Electric & Neon",
+    "vibe": "Futuristic, Data-Dense, High-Performance, Trustworthy",
+    "description": "A sibling to Solana Beach. Deep space backgrounds with neon data streams. It feels like a control room for a planetary network."
+  },
+  "typography": {
+    "primary_font": "Outfit",
+    "secondary_font": "Inter",
+    "mono_font": "JetBrains Mono",
+    "usage": {
+      "headings": "Outfit, font-bold, tracking-tight",
+      "body": "Inter, font-normal, leading-relaxed",
+      "data_metrics": "JetBrains Mono, font-medium, tracking-wide",
+      "labels": "Inter, font-semibold, uppercase, tracking-widest, text-xs"
+    }
+  },
+  "colors": {
+    "mode": "dark",
+    "palette": {
+      "background": "#0B0C15",
+      "surface": "#151725",
+      "surface_highlight": "#1E2030",
+      "border": "#2B2D42",
+      "primary": "#00C2FF",
+      "secondary": "#14F195",
+      "accent": "#9945FF",
+      "text_primary": "#FFFFFF",
+      "text_secondary": "#94A3B8",
+      "success": "#14F195",
+      "warning": "#FFD700",
+      "error": "#FF4D4D"
+    },
+    "gradients": {
+      "primary_glow": "linear-gradient(135deg, rgba(0,194,255,0.2) 0%, rgba(20,241,149,0.05) 100%)",
+      "card_surface": "linear-gradient(180deg, rgba(21,23,37,0.8) 0%, rgba(21,23,37,0.4) 100%)"
+    }
+  },
+  "layout_system": {
+    "grid_type": "The Control Room",
+    "spacing_scale": "Generous (p-6, p-8 for containers)",
+    "container_style": "Glassmorphism with 1px border",
+    "border_radius": "rounded-xl",
+    "glass_effect": "backdrop-blur-xl bg-background/60 border border-white/10"
+  },
+  "components": {
+    "Globe": {
+      "library": "react-globe.gl",
+      "type": "3D Interactive",
+      "style": "Holographic, dark mode, neon arcs",
+      "props": {
+        "backgroundColor": "rgba(0,0,0,0)",
+        "globeImageUrl": "//unpkg.com/three-globe/example/img/earth-dark.jpg",
+        "arcColor": "color",
+        "pointColor": "color"
+      }
+    },
+    "Charts": {
+      "library": "recharts",
+      "style": "Minimalist, thin lines, gradient fills",
+      "colors": ["#00C2FF", "#14F195", "#9945FF", "#FFD700"]
+    },
+    "StatsCard": {
+      "style": "Glassmorphism, neon top border (tracing beam effect)",
+      "layout": "Flex column, big metric (JetBrains Mono) top, label bottom"
+    },
+    "NodeTable": {
+      "style": "Dense, row hover effects, sticky header",
+      "features": "Sortable columns, pagination, status indicators"
+    }
+  },
+  "visual_assets": {
+    "hero_background": "https://images.unsplash.com/photo-1664854953181-b12e6dda8b7c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGRpZ2l0YWwlMjBuZXR3b3JrJTIwbm9kZXMlMjBkYXJrJTIwYmFja2dyb3VuZHxlbnwwfHx8YmxhY2t8MTc2NTQ3ODkwMnww&ixlib=rb-4.1.0&q=85",
+    "server_texture": "https://images.unsplash.com/photo-1658183961523-1e5989176b7b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3MjQyMTd8MHwxfHNlYXJjaHwxfHxmdXR1cmlzdGljJTIwZGF0YSUyMGNlbnRlciUyMHNlcnZlciUyMGxpZ2h0c3xlbnwwfHx8Ymx1ZXwxNzY1NDc4ODk5fDA&ixlib=rb-4.1.0&q=85"
+  },
+  "instructions_to_main_agent": [
+    "INSTALL DEPENDENCIES: npm install recharts react-globe.gl d3-scale d3-array framer-motion clsx tailwind-merge lucide-react",
+    "FILE EXTENSIONS: Use .js or .jsx for all components. Do not use .tsx.",
+    "THEME: Implement a 'ThemeProvider' that defaults to dark mode but supports light mode toggle.",
+    "API INTEGRATION: Create a service layer to fetch from 'http://207.244.255.1:6000/rpc'. Mock data if the endpoint is unreachable during dev.",
+    "GLOBE: Create a 'NetworkGlobe.jsx' component using react-globe.gl. Ensure it lazy loads to prevent hydration issues.",
+    "TESTING: Add data-testid to all interactive elements (buttons, inputs, rows)."
+  ],
+  "universal_guidelines": [
+    "Do not use gradients for text.",
+    "Ensure all text has sufficient contrast (APCA standards).",
+    "Use 'sonner' for notifications.",
+    "Avoid 'Inter' for headings; use 'Outfit'.",
+    "Never use generic 'card' components; build custom glass panels."
+  ]
+}
