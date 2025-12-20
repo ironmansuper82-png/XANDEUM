@@ -54,9 +54,8 @@ const checkWebGLSupport = () => {
   }
 };
 
-// Lazy load Globe component only if WebGL is supported
-let Globe = null;
-let THREE = null;
+import Globe from 'react-globe.gl';
+import * as THREE from 'three';
 
 // Cyberpunk color palette
 const COLORS = {
@@ -81,29 +80,12 @@ const NetworkGlobe = ({ data, loading, onNodeSelect }) => {
   const [ringsData, setRingsData] = useState([]);
   const arcIdRef = useRef(0);
   const [webglSupported, setWebglSupported] = useState(true);
-  const [globeReady, setGlobeReady] = useState(false);
+  // globeReady is not needed with static imports as the component is available immediately
 
-  // Check WebGL support and load Globe dynamically on mount
+  // Check WebGL support on mount
   useEffect(() => {
     const supported = checkWebGLSupport();
     setWebglSupported(supported);
-
-    if (supported && !Globe) {
-      // Dynamic import to avoid SSR issues and WebGPU conflicts
-      Promise.all([
-        import('react-globe.gl'),
-        import('three')
-      ]).then(([globeModule, threeModule]) => {
-        Globe = globeModule.default;
-        THREE = threeModule;
-        setGlobeReady(true);
-      }).catch(err => {
-        console.error('Failed to load Globe:', err);
-        setWebglSupported(false);
-      });
-    } else if (Globe) {
-      setGlobeReady(true);
-    }
   }, []);
 
   // Process nodes with geolocation
@@ -494,14 +476,14 @@ const NetworkGlobe = ({ data, loading, onNodeSelect }) => {
                 <p className="text-gray-400 text-sm">WebGL is not supported in this browser.</p>
               </div>
             </div>
-          ) : (loading && nodesWithGeo.length === 0) || !globeReady ? (
+          ) : (loading && nodesWithGeo.length === 0) ? (
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
                 <div className="w-16 h-16 border-4 border-cyan-500/30 border-t-cyan-500 rounded-full animate-spin mx-auto mb-4" />
-                <p className="text-gray-400">{globeReady ? 'Initializing network...' : 'Loading 3D globe...'}</p>
+                <p className="text-gray-400">Loading 3D globe...</p>
               </div>
             </div>
-          ) : Globe ? (
+          ) : (
             <GlobeErrorBoundary>
               <Suspense fallback={
                 <div className="absolute inset-0 flex items-center justify-center">
@@ -560,7 +542,7 @@ const NetworkGlobe = ({ data, loading, onNodeSelect }) => {
                 />
               </Suspense>
             </GlobeErrorBoundary>
-          ) : null}
+          )}
 
           {/* Overlay gradient for depth */}
           <div
