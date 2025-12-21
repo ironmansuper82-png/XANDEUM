@@ -14,7 +14,7 @@ const Hero = ({ totalNodes, totalStorage, isLoading }) => {
     <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden pt-14">
       {/* Grid Pattern Background */}
       <div className="absolute inset-0 grid-pattern opacity-50" />
-      
+
       {/* Gradient Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -61,16 +61,16 @@ const Hero = ({ totalNodes, totalStorage, isLoading }) => {
 
           {/* Main Title */}
           <h1 className="font-outfit font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-4">
-            <span className="text-white">Xandeum</span>
+            <span className="text-foreground">Xandeum</span>
           </h1>
           <h2 className="font-outfit font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-6">
             <span className="text-glow-cyan">pNode Network</span>
-            <span className="text-gray-500 ml-3">Explorer</span>
+            <span className="text-muted-foreground ml-3">Explorer</span>
           </h2>
 
           {/* Subtitle */}
           <motion.p
-            className="text-base sm:text-lg text-gray-500 max-w-xl mx-auto mb-10 leading-relaxed"
+            className="text-base sm:text-lg text-muted-foreground max-w-xl mx-auto mb-10 leading-relaxed"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.4 }}
@@ -86,36 +86,36 @@ const Hero = ({ totalNodes, totalStorage, isLoading }) => {
             transition={{ duration: 0.5, delay: 0.6 }}
           >
             <div className="neon-card neon-card-cyan px-5 py-3 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(0, 255, 255, 0.1)' }}>
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-cyan-500/10">
                 <Activity className="w-4 h-4 text-cyan-400" />
               </div>
               <div className="text-left">
-                <p className="text-[10px] uppercase tracking-wider text-gray-500">Active Nodes</p>
-                <p className="font-mono font-bold text-lg text-white">
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Active Nodes</p>
+                <p className="font-mono font-bold text-lg text-foreground">
                   {isLoading ? '...' : totalNodes || 0}
                 </p>
               </div>
             </div>
-            
+
             <div className="neon-card neon-card-purple px-5 py-3 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(168, 85, 247, 0.1)' }}>
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-purple-500/10">
                 <HardDrive className="w-4 h-4 text-purple-400" />
               </div>
               <div className="text-left">
-                <p className="text-[10px] uppercase tracking-wider text-gray-500">Total Storage</p>
-                <p className="font-mono font-bold text-lg text-white">
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Total Storage</p>
+                <p className="font-mono font-bold text-lg text-foreground">
                   {isLoading ? '...' : totalStorage || '0 TB'}
                 </p>
               </div>
             </div>
-            
+
             <div className="neon-card neon-card-green px-5 py-3 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'rgba(0, 255, 136, 0.1)' }}>
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-green-500/10">
                 <Globe className="w-4 h-4 text-green-400" />
               </div>
               <div className="text-left">
-                <p className="text-[10px] uppercase tracking-wider text-gray-500">Network</p>
-                <p className="font-mono font-bold text-lg text-white">Decentralized</p>
+                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Network</p>
+                <p className="font-mono font-bold text-lg text-foreground">Decentralized</p>
               </div>
             </div>
           </motion.div>
@@ -128,12 +128,7 @@ const Hero = ({ totalNodes, totalStorage, isLoading }) => {
           >
             <button
               onClick={scrollToOverview}
-              className="group relative inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-300"
-              style={{ 
-                background: 'linear-gradient(135deg, rgba(0, 255, 255, 0.15) 0%, rgba(0, 255, 255, 0.05) 100%)',
-                border: '1px solid rgba(0, 255, 255, 0.3)',
-                color: '#00ffff'
-              }}
+              className="group relative inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-300 bg-cyan-500/10 border border-cyan-500/30 text-cyan-500 hover:bg-cyan-500/20"
               data-testid="view-network-btn"
             >
               <Zap className="w-4 h-4" />

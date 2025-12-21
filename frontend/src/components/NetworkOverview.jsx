@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Server, 
-  HardDrive, 
-  Lock, 
-  Unlock, 
-  Clock, 
+import {
+  Server,
+  HardDrive,
+  Lock,
+  Unlock,
+  Clock,
   TrendingUp,
   RefreshCw,
   Activity
@@ -42,28 +42,20 @@ const AnimatedNumber = ({ value, duration = 1200 }) => {
 const StatsCard = ({ icon: Icon, label, value, subValue, color, delay, isLoading }) => {
   const colorStyles = {
     cyan: {
-      border: 'rgba(0, 255, 255, 0.15)',
-      bg: 'rgba(0, 255, 255, 0.05)',
-      icon: '#00ffff',
-      glow: 'rgba(0, 255, 255, 0.3)',
+      icon: 'text-cyan-500',
+      bg: 'bg-cyan-500/10',
     },
     green: {
-      border: 'rgba(0, 255, 136, 0.15)',
-      bg: 'rgba(0, 255, 136, 0.05)',
-      icon: '#00ff88',
-      glow: 'rgba(0, 255, 136, 0.3)',
+      icon: 'text-green-500',
+      bg: 'bg-green-500/10',
     },
     purple: {
-      border: 'rgba(168, 85, 247, 0.15)',
-      bg: 'rgba(168, 85, 247, 0.05)',
-      icon: '#a855f7',
-      glow: 'rgba(168, 85, 247, 0.3)',
+      icon: 'text-purple-500',
+      bg: 'bg-purple-500/10',
     },
     orange: {
-      border: 'rgba(255, 136, 0, 0.15)',
-      bg: 'rgba(255, 136, 0, 0.05)',
-      icon: '#ff8800',
-      glow: 'rgba(255, 136, 0, 0.3)',
+      icon: 'text-orange-500',
+      bg: 'bg-orange-500/10',
     },
   };
 
@@ -71,11 +63,7 @@ const StatsCard = ({ icon: Icon, label, value, subValue, color, delay, isLoading
 
   return (
     <motion.div
-      className="relative overflow-hidden rounded-xl p-4"
-      style={{
-        background: 'linear-gradient(135deg, rgba(15, 15, 24, 0.9) 0%, rgba(10, 10, 18, 0.95) 100%)',
-        border: `1px solid ${style.border}`,
-      }}
+      className={`relative overflow-hidden rounded-xl p-4 neon-card neon-card-${color}`}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -83,34 +71,27 @@ const StatsCard = ({ icon: Icon, label, value, subValue, color, delay, isLoading
       whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
       data-testid={`stats-card-${label.toLowerCase().replace(/\s+/g, '-')}`}
     >
-      {/* Left accent line */}
-      <div 
-        className="absolute left-0 top-0 bottom-0 w-0.5"
-        style={{ background: style.icon, boxShadow: `0 0 10px ${style.glow}` }}
-      />
-      
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <p className="text-[10px] uppercase tracking-widest text-gray-500 mb-1">{label}</p>
-          
+          <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1">{label}</p>
+
           {isLoading ? (
-            <div className="h-8 w-24 rounded bg-white/5 animate-pulse" />
+            <div className="h-8 w-24 rounded bg-muted/20 animate-pulse" />
           ) : (
-            <p className="font-mono font-bold text-2xl text-white mb-0.5">
+            <p className="font-mono font-bold text-2xl text-foreground mb-0.5">
               {typeof value === 'number' ? <AnimatedNumber value={value} /> : value}
             </p>
           )}
-          
+
           {subValue && (
-            <p className="text-xs text-gray-500">{subValue}</p>
+            <p className="text-xs text-muted-foreground">{subValue}</p>
           )}
         </div>
-        
-        <div 
-          className="w-10 h-10 rounded-lg flex items-center justify-center"
-          style={{ background: style.bg }}
+
+        <div
+          className={`w-10 h-10 rounded-lg flex items-center justify-center ${style.bg}`}
         >
-          <Icon className="w-5 h-5" style={{ color: style.icon }} />
+          <Icon className={`w-5 h-5 ${style.icon}`} />
         </div>
       </div>
     </motion.div>
@@ -175,29 +156,28 @@ const NetworkOverview = ({ data, loading, lastUpdated, onRefresh }) => {
           transition={{ duration: 0.5 }}
         >
           <div className="flex items-center gap-3 mb-4 sm:mb-0">
-            <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'rgba(0, 255, 255, 0.1)', border: '1px solid rgba(0, 255, 255, 0.2)' }}>
-              <Activity className="w-5 h-5 text-cyan-400" />
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-cyan-500/10 border border-cyan-500/20">
+              <Activity className="w-5 h-5 text-cyan-500" />
             </div>
             <div>
-              <h2 className="font-outfit font-bold text-2xl text-white">Network Overview</h2>
-              <p className="text-sm text-gray-500">Real-time network metrics</p>
+              <h2 className="font-outfit font-bold text-2xl text-foreground">Network Overview</h2>
+              <p className="text-sm text-muted-foreground">Real-time network metrics</p>
             </div>
           </div>
-          
+
           <div className="flex items-center gap-3">
             {lastUpdated && (
-              <span className="text-xs text-gray-600">
+              <span className="text-xs text-muted-foreground">
                 Updated {lastUpdated.toLocaleTimeString()}
               </span>
             )}
             <button
               onClick={onRefresh}
               disabled={loading}
-              className="p-2 rounded-lg hover:bg-white/5 transition-colors disabled:opacity-50"
-              style={{ border: '1px solid rgba(255, 255, 255, 0.1)' }}
+              className="p-2 rounded-lg hover:bg-muted/10 transition-colors disabled:opacity-50 border border-border"
               data-testid="refresh-btn"
             >
-              <RefreshCw className={`w-4 h-4 text-gray-400 ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-4 h-4 text-muted-foreground ${loading ? 'animate-spin' : ''}`} />
             </button>
           </div>
         </motion.div>

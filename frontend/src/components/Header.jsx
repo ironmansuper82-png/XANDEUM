@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Menu, X, Sun, Moon, ExternalLink, MessageCircle, Zap } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
+import { Menu, X, ExternalLink, MessageCircle, Zap } from 'lucide-react';
 import { Button } from './ui/button';
 
 const navItems = [
@@ -13,7 +12,7 @@ const navItems = [
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+
 
   const scrollToSection = (e, href) => {
     e.preventDefault();
@@ -25,7 +24,7 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/5" style={{ background: 'rgba(5, 5, 10, 0.85)', backdropFilter: 'blur(20px)' }}>
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
       <nav className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
           {/* Logo */}
@@ -37,9 +36,8 @@ const Header = () => {
             transition={{ duration: 0.5 }}
             data-testid="logo-link"
           >
-            <div className="relative w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, rgba(0, 255, 255, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%)', border: '1px solid rgba(0, 255, 255, 0.2)' }}>
-              <Zap className="w-4 h-4 text-cyan-400" />
-              <div className="absolute inset-0 rounded-lg animate-pulse-glow" style={{ boxShadow: '0 0 20px rgba(0, 255, 255, 0.2)' }} />
+            <div className="relative w-8 h-8 rounded-lg flex items-center justify-center">
+              <img src="/logo.png" alt="Xandeum Logo" className="w-8 h-8 object-contain" />
             </div>
             <div className="hidden sm:flex items-baseline gap-1">
               <span className="font-outfit font-bold text-lg text-white">Xandeum</span>
@@ -75,7 +73,7 @@ const Header = () => {
 
             {/* External Links */}
             <a
-              href="https://docs.xandeum.network"
+              href="https://xandeum.network/docs"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-md text-gray-500 hover:text-white hover:bg-white/5 transition-all"
@@ -83,7 +81,7 @@ const Header = () => {
               <ExternalLink className="w-4 h-4" />
             </a>
             <a
-              href="https://discord.gg/xandeum"
+              href="https://discord.gg/B88jTAYBhZ"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-md text-gray-500 hover:text-white hover:bg-white/5 transition-all"
@@ -91,20 +89,7 @@ const Header = () => {
               <MessageCircle className="w-4 h-4" />
             </a>
 
-            {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={toggleTheme}
-              className="w-8 h-8 text-gray-500 hover:text-white hover:bg-white/5"
-              data-testid="theme-toggle"
-            >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4" />
-              ) : (
-                <Moon className="w-4 h-4" />
-              )}
-            </Button>
+
 
             {/* Mobile Menu Button */}
             <Button

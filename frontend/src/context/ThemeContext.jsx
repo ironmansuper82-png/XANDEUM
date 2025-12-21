@@ -2,8 +2,8 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext({
   theme: 'dark',
-  setTheme: () => {},
-  toggleTheme: () => {},
+  setTheme: () => { },
+  toggleTheme: () => { },
 });
 
 export const useTheme = () => {
@@ -15,40 +15,28 @@ export const useTheme = () => {
 };
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(() => {
-    // Check localStorage first
-    if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('xandeum-theme');
-      if (stored) return stored;
-      
-      // Check system preference
-      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
-    }
-    return 'dark'; // Default to dark
-  });
+  // Always default to 'dark'
+  const [theme] = useState('dark');
 
   useEffect(() => {
     const root = window.document.documentElement;
-    
-    // Remove existing theme class
-    root.classList.remove('light', 'dark');
-    
-    // Add new theme class
-    root.classList.add(theme);
-    
-    // Store in localStorage
-    localStorage.setItem('xandeum-theme', theme);
-  }, [theme]);
+
+    // Ensure dark class is always present
+    root.classList.remove('light');
+    root.classList.add('dark');
+
+    // Store in localStorage just in case, but we ignore it on load now
+    localStorage.setItem('xandeum-theme', 'dark');
+  }, []);
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+    // No-op: Theme is locked to dark
+    console.log('Theme is locked to dark mode');
   };
 
   const value = {
-    theme,
-    setTheme,
+    theme: 'dark',
+    setTheme: () => { },
     toggleTheme,
   };
 

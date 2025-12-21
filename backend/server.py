@@ -285,6 +285,29 @@ async def get_geolocation(ip: str):
     geo = await fetch_ip_geolocation(ip)
     return geo
 
+class NodeStatsRequest(BaseModel):
+    ip: str
+    port: int = 6000
+
+@api_router.post("/node-stats")
+async def get_node_stats(request: NodeStatsRequest):
+    """Proxy request to node RPC to get stats"""
+    try:
+        url = f"http://{request.ip}:{request.port}/rpc"
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            response = await client.post(
+                url,
+                json={"jsonrpc": "2.0", "method": "get-stats", "id": 1},
+                headers={"Content-Type": "application/json"}
+            )
+            if response.status_code == 200:
+                return response.json()
+            else:
+                raise HTTPException(status_code=response.status_code, detail="Failed to fetch node stats")
+    except Exception as e:
+        logger.error(f"Error fetching node stats from {request.ip}: {e}")
+        raise HTTPException(status_code=500, detail=str(e))
+
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):
     status_dict = input.model_dump()

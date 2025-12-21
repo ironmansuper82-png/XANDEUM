@@ -6,39 +6,37 @@ const footerLinks = [
   {
     title: 'Resources',
     links: [
-      { name: 'Documentation', href: 'https://docs.xandeum.network' },
-      { name: 'GitHub', href: 'https://github.com/xandeum' },
-      { name: 'Whitepaper', href: '#' },
+      { name: 'Documentation', href: 'https://xandeum.network/docs' },
+      { name: 'GitHub', href: 'https://github.com/Xandeum' },
+      { name: 'Whitepaper', href: 'https://xandeum.network/whitepaper' },
     ],
   },
   {
     title: 'Community',
     links: [
-      { name: 'Discord', href: 'https://discord.gg/xandeum' },
-      { name: 'Twitter', href: 'https://twitter.com/xandeum' },
-      { name: 'Telegram', href: '#' },
+      { name: 'Discord', href: 'https://discord.gg/B88jTAYBhZ' },
+      { name: 'Twitter', href: 'https://x.com/XandeumNetwork' },
     ],
   },
   {
     title: 'Network',
     links: [
-      { name: 'Run a pNode', href: '#' },
+      { name: 'Run a pNode', href: 'https://xandeum.network/docs/pnodes' },
       { name: 'Network Status', href: '#overview' },
-      { name: 'Block Explorer', href: '#' },
     ],
   },
 ];
 
 const socialLinks = [
-  { name: 'GitHub', icon: Github, href: 'https://github.com/xandeum' },
-  { name: 'Discord', icon: MessageCircle, href: 'https://discord.gg/xandeum' },
-  { name: 'Twitter', icon: Twitter, href: 'https://twitter.com/xandeum' },
+  { name: 'GitHub', icon: Github, href: 'https://github.com/Xandeum' },
+  { name: 'Discord', icon: MessageCircle, href: 'https://discord.gg/B88jTAYBhZ' },
+  { name: 'Twitter', icon: Twitter, href: 'https://x.com/XandeumNetwork' },
   { name: 'Website', icon: Globe, href: 'https://xandeum.network' },
 ];
 
 const Footer = () => {
   return (
-    <footer className="relative border-t border-white/5" style={{ background: 'linear-gradient(180deg, rgba(10, 10, 18, 0.8) 0%, rgba(5, 5, 10, 1) 100%)' }}>
+    <footer className="relative border-t border-border bg-card">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand Column */}
@@ -50,8 +48,8 @@ const Footer = () => {
             transition={{ duration: 0.5 }}
           >
             <div className="flex items-center gap-2.5 mb-5">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'linear-gradient(135deg, rgba(0, 255, 255, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%)', border: '1px solid rgba(0, 255, 255, 0.2)' }}>
-                <Zap className="w-4 h-4 text-cyan-400" />
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center">
+                <img src="/logo.png" alt="Xandeum Logo" className="w-8 h-8 object-contain" />
               </div>
               <div className="flex items-baseline gap-1">
                 <span className="font-outfit font-bold text-lg text-white">Xandeum</span>
@@ -119,12 +117,17 @@ const Footer = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.4 }}
         >
-          <p className="text-xs text-gray-600">
-            © {new Date().getFullYear()} Xandeum Network. All rights reserved.
-          </p>
+          <div className="flex flex-col gap-1">
+            <p className="text-xs text-gray-600">
+              © {new Date().getFullYear()} Xandeum Network. All rights reserved.
+            </p>
+            <p className="text-[10px] text-gray-700 font-mono">
+              Community Build
+            </p>
+          </div>
           <div className="flex items-center gap-4">
-            <a href="#" className="text-xs text-gray-600 hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="text-xs text-gray-600 hover:text-white transition-colors">Terms</a>
+            <a href="https://www.xandeum.network/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-600 hover:text-white transition-colors">Privacy</a>
+            <a href="https://www.xandeum.network/termsofservice" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-600 hover:text-white transition-colors">Terms</a>
           </div>
         </motion.div>
       </div>

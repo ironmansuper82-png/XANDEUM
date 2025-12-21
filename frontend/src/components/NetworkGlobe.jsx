@@ -238,7 +238,7 @@ const NetworkGlobe = ({ data, loading, onNodeSelect }) => {
     globe.pointOfView({ lat: 20, lng: 30, altitude: 2.2 }, 1000);
 
     // Custom globe material for dark ocean/land
-    const globeMaterial = globe.globeMaterial();
+    const globeMaterial = globe.globeMaterial;
     if (globeMaterial) {
       globeMaterial.bumpScale = 10;
       globeMaterial.emissive = new THREE.Color(COLORS.oceanDark);

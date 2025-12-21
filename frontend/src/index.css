@@ -32,7 +32,7 @@
     --chart-4: 45 100% 55%;
     --chart-5: 320 100% 60%;
     --radius: 0.75rem;
-    
+
     /* Neon Colors */
     --neon-cyan: #00ffff;
     --neon-green: #00ff88;
@@ -42,7 +42,7 @@
     --neon-orange: #ff8800;
     --neon-red: #ff3366;
     --neon-yellow: #ffff00;
-    
+
     /* Surface Colors */
     --surface-1: #0a0a0f;
     --surface-2: #0f0f18;
@@ -73,22 +73,36 @@
     --ring: 180 100% 50%;
   }
 
-  /* Light mode - Web3 style stays dark */
+  /* Light mode */
   .light {
-    --background: 240 15% 8%;
-    --foreground: 0 0% 98%;
-    --card: 240 15% 10%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 15% 10%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 180 100% 50%;
-    --primary-foreground: 240 20% 4%;
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 180 100% 40%;
+    /* Darker teal for light mode */
+    --primary-foreground: 0 0% 98%;
     --secondary: 280 100% 65%;
     --secondary-foreground: 0 0% 100%;
-    --muted: 240 12% 15%;
-    --muted-foreground: 240 8% 60%;
-    --border: 240 12% 18%;
-    --input: 240 12% 18%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 180 100% 40%;
+    --radius: 0.75rem;
+
+    /* Adjust neon colors for light mode visibility if needed, or keep them vibrant */
+    --surface-1: #ffffff;
+    --surface-2: #f8f9fa;
+    --surface-3: #f1f3f5;
+    --surface-4: #e9ecef;
+    --surface-border: #dee2e6;
   }
 }
 
@@ -96,11 +110,14 @@
   * {
     @apply border-border;
   }
-  
+
   body {
     @apply bg-background text-foreground font-inter antialiased;
-    background: linear-gradient(180deg, #050508 0%, #0a0a12 50%, #08080f 100%);
     min-height: 100vh;
+  }
+
+  .dark body {
+    background: linear-gradient(180deg, #050508 0%, #0a0a12 50%, #08080f 100%);
   }
 
   html {
@@ -117,26 +134,29 @@
   .font-outfit {
     font-family: 'Outfit', sans-serif;
   }
-  
+
   .font-inter {
     font-family: 'Inter', sans-serif;
   }
-  
+
   .font-mono {
     font-family: 'JetBrains Mono', monospace;
   }
 
   /* Neon Card Styles */
   .neon-card {
-    @apply relative overflow-hidden rounded-xl;
+    @apply relative overflow-hidden rounded-xl bg-card border border-border shadow-sm;
+  }
+
+  .dark .neon-card {
     background: linear-gradient(135deg, rgba(15, 15, 24, 0.9) 0%, rgba(10, 10, 18, 0.95) 100%);
     border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: 
+    box-shadow:
       0 4px 24px rgba(0, 0, 0, 0.4),
       inset 0 1px 0 rgba(255, 255, 255, 0.05);
   }
 
-  .neon-card::before {
+  .dark .neon-card::before {
     content: '';
     position: absolute;
     top: 0;
@@ -147,24 +167,36 @@
   }
 
   .neon-card-cyan {
+    @apply border-cyan-500/20;
+  }
+
+  .dark .neon-card-cyan {
     border-color: rgba(0, 255, 255, 0.15);
-    box-shadow: 
+    box-shadow:
       0 4px 24px rgba(0, 0, 0, 0.4),
       0 0 40px rgba(0, 255, 255, 0.05),
       inset 0 1px 0 rgba(0, 255, 255, 0.1);
   }
 
   .neon-card-purple {
+    @apply border-purple-500/20;
+  }
+
+  .dark .neon-card-purple {
     border-color: rgba(168, 85, 247, 0.15);
-    box-shadow: 
+    box-shadow:
       0 4px 24px rgba(0, 0, 0, 0.4),
       0 0 40px rgba(168, 85, 247, 0.05),
       inset 0 1px 0 rgba(168, 85, 247, 0.1);
   }
 
   .neon-card-green {
+    @apply border-green-500/20;
+  }
+
+  .dark .neon-card-green {
     border-color: rgba(0, 255, 136, 0.15);
-    box-shadow: 
+    box-shadow:
       0 4px 24px rgba(0, 0, 0, 0.4),
       0 0 40px rgba(0, 255, 136, 0.05),
       inset 0 1px 0 rgba(0, 255, 136, 0.1);
@@ -172,27 +204,50 @@
 
   /* Glowing Text */
   .text-glow-cyan {
+    color: #06b6d4;
+    /* Cyan-500 for light mode */
+  }
+
+  .dark .text-glow-cyan {
     color: #00ffff;
     text-shadow: 0 0 10px rgba(0, 255, 255, 0.5), 0 0 30px rgba(0, 255, 255, 0.3);
   }
 
   .text-glow-purple {
+    color: #9333ea;
+    /* Purple-600 */
+  }
+
+  .dark .text-glow-purple {
     color: #a855f7;
     text-shadow: 0 0 10px rgba(168, 85, 247, 0.5), 0 0 30px rgba(168, 85, 247, 0.3);
   }
 
   .text-glow-green {
+    color: #16a34a;
+    /* Green-600 */
+  }
+
+  .dark .text-glow-green {
     color: #00ff88;
     text-shadow: 0 0 10px rgba(0, 255, 136, 0.5), 0 0 30px rgba(0, 255, 136, 0.3);
   }
 
   /* Neon Borders */
   .neon-border-cyan {
+    border: 1px solid rgba(6, 182, 212, 0.2);
+  }
+
+  .dark .neon-border-cyan {
     border: 1px solid rgba(0, 255, 255, 0.2);
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.1), inset 0 0 15px rgba(0, 255, 255, 0.05);
   }
 
   .neon-border-purple {
+    border: 1px solid rgba(147, 51, 234, 0.2);
+  }
+
+  .dark .neon-border-purple {
     border: 1px solid rgba(168, 85, 247, 0.2);
     box-shadow: 0 0 15px rgba(168, 85, 247, 0.1), inset 0 0 15px rgba(168, 85, 247, 0.05);
   }
@@ -203,14 +258,20 @@
   }
 
   .dense-table th {
-    @apply text-left py-2 px-3 text-xs font-semibold uppercase tracking-wider;
+    @apply text-left py-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground bg-muted/30 border-b border-border;
+  }
+
+  .dark .dense-table th {
     color: rgba(255, 255, 255, 0.4);
     background: rgba(0, 0, 0, 0.3);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .dense-table td {
-    @apply py-2.5 px-3;
+    @apply py-2.5 px-3 border-b border-border text-foreground;
+  }
+
+  .dark .dense-table td {
     border-bottom: 1px solid rgba(255, 255, 255, 0.04);
   }
 
@@ -219,10 +280,14 @@
   }
 
   .dense-table tbody tr:hover {
+    @apply bg-muted/50;
+  }
+
+  .dark .dense-table tbody tr:hover {
     background: rgba(0, 255, 255, 0.03);
   }
 
-  .dense-table tbody tr:hover td {
+  .dark .dense-table tbody tr:hover td {
     border-bottom-color: rgba(0, 255, 255, 0.1);
   }
 
@@ -306,18 +371,37 @@
 
   /* Animations */
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 5px currentColor, 0 0 10px currentColor; }
-    50% { box-shadow: 0 0 15px currentColor, 0 0 25px currentColor; }
+
+    0%,
+    100% {
+      box-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
+    }
+
+    50% {
+      box-shadow: 0 0 15px currentColor, 0 0 25px currentColor;
+    }
   }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
   }
 
   @keyframes scan-line {
-    0% { transform: translateY(-100%); }
-    100% { transform: translateY(100vh); }
+    0% {
+      transform: translateY(-100%);
+    }
+
+    100% {
+      transform: translateY(100vh);
+    }
   }
 
   .animate-pulse-glow {
@@ -330,7 +414,7 @@
 
   /* Grid Pattern Background */
   .grid-pattern {
-    background-image: 
+    background-image:
       linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 40px 40px;
