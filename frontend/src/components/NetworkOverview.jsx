@@ -42,20 +42,20 @@ const AnimatedNumber = ({ value, duration = 1200 }) => {
 const StatsCard = ({ icon: Icon, label, value, subValue, color, delay, isLoading }) => {
   const colorStyles = {
     cyan: {
-      icon: 'text-cyan-500',
-      bg: 'bg-cyan-500/10',
+      bg: 'bg-neo-main',
+      border: 'border-black',
     },
     green: {
-      icon: 'text-green-500',
-      bg: 'bg-green-500/10',
+      bg: 'bg-neo-green',
+      border: 'border-black',
     },
     purple: {
-      icon: 'text-purple-500',
-      bg: 'bg-purple-500/10',
+      bg: 'bg-neo-accent',
+      border: 'border-black',
     },
     orange: {
-      icon: 'text-orange-500',
-      bg: 'bg-orange-500/10',
+      bg: 'bg-neo-yellow',
+      border: 'border-black',
     },
   };
 
@@ -63,35 +63,34 @@ const StatsCard = ({ icon: Icon, label, value, subValue, color, delay, isLoading
 
   return (
     <motion.div
-      className={`relative overflow-hidden rounded-xl p-4 neon-card neon-card-${color}`}
+      className={`relative overflow-hidden rounded-lg p-4 bg-white border-3 border-black shadow-neo hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all`}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay }}
-      whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
       data-testid={`stats-card-${label.toLowerCase().replace(/\s+/g, '-')}`}
     >
-      <div className="flex items-start justify-between">
+      <div className="flex items-start justify-between gap-3">
         <div className="flex-1">
-          <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-1">{label}</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-gray-600 mb-1">{label}</p>
 
           {isLoading ? (
-            <div className="h-8 w-24 rounded bg-muted/20 animate-pulse" />
+            <div className="h-8 w-24 rounded bg-gray-200 animate-pulse" />
           ) : (
-            <p className="font-mono font-bold text-2xl text-foreground mb-0.5">
+            <p className="font-mono font-black text-2xl text-black mb-0.5 truncate">
               {typeof value === 'number' ? <AnimatedNumber value={value} /> : value}
             </p>
           )}
 
           {subValue && (
-            <p className="text-xs text-muted-foreground">{subValue}</p>
+            <p className="text-xs font-bold text-gray-500">{subValue}</p>
           )}
         </div>
 
         <div
-          className={`w-10 h-10 rounded-lg flex items-center justify-center ${style.bg}`}
+          className={`w-10 h-10 rounded-md flex items-center justify-center border-2 border-black ${style.bg}`}
         >
-          <Icon className={`w-5 h-5 ${style.icon}`} />
+          <Icon className="w-5 h-5 text-black" />
         </div>
       </div>
     </motion.div>
@@ -145,7 +144,7 @@ const NetworkOverview = ({ data, loading, lastUpdated, onRefresh }) => {
   ] : [];
 
   return (
-    <section id="overview" className="py-16 px-4 sm:px-6 lg:px-8">
+    <section id="overview" className="py-16 px-4 sm:px-6 lg:px-8 bg-neo-bg">
       <div className="max-w-[1600px] mx-auto">
         {/* Section Header */}
         <motion.div
@@ -156,28 +155,28 @@ const NetworkOverview = ({ data, loading, lastUpdated, onRefresh }) => {
           transition={{ duration: 0.5 }}
         >
           <div className="flex items-center gap-3 mb-4 sm:mb-0">
-            <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-cyan-500/10 border border-cyan-500/20">
-              <Activity className="w-5 h-5 text-cyan-500" />
+            <div className="w-12 h-12 rounded-lg flex items-center justify-center bg-neo-main border-3 border-black shadow-neo-sm">
+              <Activity className="w-6 h-6 text-black" />
             </div>
             <div>
-              <h2 className="font-outfit font-bold text-2xl text-foreground">Network Overview</h2>
-              <p className="text-sm text-muted-foreground">Real-time network metrics</p>
+              <h2 className="font-outfit font-black text-3xl text-black uppercase">Network Overview</h2>
+              <p className="text-sm font-bold text-gray-600">REAL-TIME NETWORK METRICS</p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
             {lastUpdated && (
-              <span className="text-xs text-muted-foreground">
-                Updated {lastUpdated.toLocaleTimeString()}
+              <span className="text-xs font-bold text-gray-600 bg-white px-2 py-1 border-2 border-black rounded-md shadow-neo-sm">
+                UPDATED {lastUpdated.toLocaleTimeString()}
               </span>
             )}
             <button
               onClick={onRefresh}
               disabled={loading}
-              className="p-2 rounded-lg hover:bg-muted/10 transition-colors disabled:opacity-50 border border-border"
+              className="p-2 rounded-lg bg-white hover:bg-neo-yellow transition-all disabled:opacity-50 border-3 border-black shadow-neo-sm hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]"
               data-testid="refresh-btn"
             >
-              <RefreshCw className={`w-4 h-4 text-muted-foreground ${loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-5 h-5 text-black ${loading ? 'animate-spin' : ''}`} />
             </button>
           </div>
         </motion.div>
@@ -186,10 +185,10 @@ const NetworkOverview = ({ data, loading, lastUpdated, onRefresh }) => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
           {loading && !data ? (
             Array(6).fill(0).map((_, i) => (
-              <div key={i} className="neon-card p-4 h-28">
-                <div className="h-3 w-20 bg-white/5 rounded animate-pulse mb-2" />
-                <div className="h-8 w-24 bg-white/5 rounded animate-pulse mb-1" />
-                <div className="h-3 w-32 bg-white/5 rounded animate-pulse" />
+              <div key={i} className="bg-white border-3 border-black shadow-neo rounded-lg p-4 h-28">
+                <div className="h-3 w-20 bg-gray-200 rounded animate-pulse mb-2" />
+                <div className="h-8 w-24 bg-gray-200 rounded animate-pulse mb-1" />
+                <div className="h-3 w-32 bg-gray-200 rounded animate-pulse" />
               </div>
             ))
           ) : (

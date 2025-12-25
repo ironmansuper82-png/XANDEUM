@@ -46,30 +46,31 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        chart: {
-          "1": "hsl(var(--chart-1))",
-          "2": "hsl(var(--chart-2))",
-          "3": "hsl(var(--chart-3))",
-          "4": "hsl(var(--chart-4))",
-          "5": "hsl(var(--chart-5))",
-        },
-        xandeum: {
-          bg: "hsl(var(--xan-bg))",
-          surface: "hsl(var(--xan-surface))",
-          'surface-highlight': "hsl(var(--xan-surface-highlight))",
-          border: "hsl(var(--xan-border))",
-          primary: "hsl(var(--xan-primary))",
-          secondary: "hsl(var(--xan-secondary))",
-          accent: "hsl(var(--xan-accent))",
-          success: "hsl(var(--xan-success))",
-          warning: "hsl(var(--xan-warning))",
-          error: "hsl(var(--xan-error))",
-        },
+        // Neo Brutalism Palette
+        neo: {
+          bg: "#FFFDF5", // Off-white paper
+          main: "#88AAEE", // Periwinkle
+          accent: "#FF6B6B", // Coral Red
+          yellow: "#FFD93D", // Bright Yellow
+          green: "#6BCB77", // Grass Green
+          dark: "#1A1A1A", // Off-black
+          border: "#000000",
+        }
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        none: "0px",
+      },
+      boxShadow: {
+        'neo': '4px 4px 0px 0px rgba(0,0,0,1)',
+        'neo-sm': '2px 2px 0px 0px rgba(0,0,0,1)',
+        'neo-lg': '8px 8px 0px 0px rgba(0,0,0,1)',
+        'neo-hover': '2px 2px 0px 0px rgba(0,0,0,1)', // For active state
+      },
+      borderWidth: {
+        '3': '3px',
       },
       keyframes: {
         "accordion-down": {
@@ -80,25 +81,10 @@ module.exports = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        shimmer: {
-          "0%": { transform: "translateX(-100%)" },
-          "100%": { transform: "translateX(100%)" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-20px)" },
-        },
-        glow: {
-          "0%": { boxShadow: "0 0 10px rgba(0, 194, 255, 0.2), 0 0 20px rgba(0, 194, 255, 0.1)" },
-          "100%": { boxShadow: "0 0 20px rgba(0, 194, 255, 0.4), 0 0 40px rgba(0, 194, 255, 0.2)" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        shimmer: "shimmer 2s infinite",
-        float: "float 6s ease-in-out infinite",
-        glow: "glow 2s ease-in-out infinite alternate",
       },
     },
   },

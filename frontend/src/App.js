@@ -24,7 +24,7 @@ const GlobeLoader = () => (
   </div>
 );
 
-const Dashboard = () => {
+const Dashboard = ({ themeClass = '' }) => {
   const { data, loading, error, lastUpdated, refetch, fetchWithGeo } = usePodsData(true);
   const [selectedNode, setSelectedNode] = useState(null);
   const [showNodeDetail, setShowNodeDetail] = useState(false);
@@ -52,7 +52,7 @@ const Dashboard = () => {
         }
       }
     };
-    
+
     loadGeoData();
   }, [data, geoData, geoLoading, fetchWithGeo]);
 
@@ -71,18 +71,18 @@ const Dashboard = () => {
 
   // Calculate hero stats
   const totalNodes = data?.total_nodes || 0;
-  const totalStorage = data?.total_storage_committed 
-    ? formatBytes(data.total_storage_committed) 
+  const totalStorage = data?.total_storage_committed
+    ? formatBytes(data.total_storage_committed)
     : '0 TB';
 
   return (
-    <div className="app-container min-h-screen">
+    <div className={`app-container min-h-screen ${themeClass}`}>
       <Header />
-      
+
       <main>
         {/* Hero Section */}
-        <Hero 
-          totalNodes={totalNodes} 
+        <Hero
+          totalNodes={totalNodes}
           totalStorage={totalStorage}
           isLoading={loading && !data}
         />
@@ -109,26 +109,27 @@ const Dashboard = () => {
         )}
 
         {/* Network Overview */}
-        <NetworkOverview 
-          data={displayData} 
-          loading={loading} 
+        <NetworkOverview
+          data={displayData}
+          loading={loading}
           lastUpdated={lastUpdated}
           onRefresh={refetch}
         />
 
         {/* Node Table */}
-        <NodeTable 
-          data={displayData} 
+        <NodeTable
+          data={displayData}
           loading={loading}
           onNodeSelect={handleNodeSelect}
         />
 
         {/* 3D Globe */}
         <Suspense fallback={<GlobeLoader />}>
-          <NetworkGlobe 
-            data={displayData} 
+          <NetworkGlobe
+            data={displayData}
             loading={loading || geoLoading}
             onNodeSelect={handleNodeSelect}
+            themeClass={themeClass}
           />
         </Suspense>
 
@@ -140,7 +141,7 @@ const Dashboard = () => {
       <Footer />
 
       {/* Node Detail Panel */}
-      <NodeDetail 
+      <NodeDetail
         node={selectedNode}
         isOpen={showNodeDetail}
         onClose={handleCloseDetail}
@@ -157,7 +158,8 @@ function App() {
     <ThemeProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/" element={<Dashboard themeClass="theme-black" />} />
+          <Route path="/white" element={<Dashboard />} />
           <Route path="*" element={<Dashboard />} />
         </Routes>
       </BrowserRouter>

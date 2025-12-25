@@ -6,103 +6,77 @@
 
 @layer base {
   :root {
-    /* Dark Neon Web3 Theme */
-    --background: 240 20% 4%;
-    --foreground: 0 0% 98%;
-    --card: 240 20% 6%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 20% 6%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 180 100% 50%;
-    --primary-foreground: 240 20% 4%;
-    --secondary: 280 100% 65%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 160 100% 50%;
-    --accent-foreground: 240 20% 4%;
-    --muted: 240 15% 12%;
-    --muted-foreground: 240 10% 55%;
+    /* Neo Brutalism Theme */
+    --background: 48 30% 98%;
+    /* #FFFDF5 */
+    --foreground: 0 0% 10%;
+    /* #1A1A1A */
+
+    --card: 48 30% 98%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 48 30% 98%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 220 70% 73%;
+    /* #88AAEE */
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 48 20% 90%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 0 100% 71%;
+    /* #FF6B6B */
+    --accent-foreground: 0 0% 10%;
+
     --destructive: 0 85% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 15% 15%;
-    --input: 240 15% 15%;
-    --ring: 180 100% 50%;
-    --chart-1: 180 100% 50%;
-    --chart-2: 160 100% 50%;
-    --chart-3: 280 100% 65%;
-    --chart-4: 45 100% 55%;
-    --chart-5: 320 100% 60%;
-    --radius: 0.75rem;
 
-    /* Neon Colors */
-    --neon-cyan: #00ffff;
-    --neon-green: #00ff88;
-    --neon-purple: #a855f7;
-    --neon-pink: #ff00ff;
-    --neon-blue: #00a8ff;
-    --neon-orange: #ff8800;
-    --neon-red: #ff3366;
-    --neon-yellow: #ffff00;
+    --border: 0 0% 0%;
+    /* Black border */
+    --input: 0 0% 100%;
+    --ring: 0 0% 0%;
 
-    /* Surface Colors */
-    --surface-1: #0a0a0f;
-    --surface-2: #0f0f18;
-    --surface-3: #151520;
-    --surface-4: #1a1a28;
-    --surface-border: #252535;
+    --radius: 0.5rem;
+
+    /* Chart Colors */
+    --chart-text: #000000;
+    --chart-grid: #000000;
+    --chart-axis: #000000;
   }
 
   .dark {
-    --background: 240 20% 4%;
-    --foreground: 0 0% 98%;
-    --card: 240 20% 6%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 20% 6%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 180 100% 50%;
-    --primary-foreground: 240 20% 4%;
-    --secondary: 280 100% 65%;
-    --secondary-foreground: 0 0% 100%;
-    --accent: 160 100% 50%;
-    --accent-foreground: 240 20% 4%;
-    --muted: 240 15% 12%;
-    --muted-foreground: 240 10% 55%;
+    /* In Neo Brutalism, dark mode is often just inverted high contrast */
+    --background: 0 0% 10%;
+    --foreground: 48 30% 98%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 48 30% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 48 30% 98%;
+
+    --primary: 220 70% 73%;
+    --primary-foreground: 0 0% 10%;
+
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 48 30% 98%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 100% 71%;
+    --accent-foreground: 0 0% 10%;
+
     --destructive: 0 85% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 15% 15%;
-    --input: 240 15% 15%;
-    --ring: 180 100% 50%;
-  }
 
-  /* Light mode */
-  .light {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 180 100% 40%;
-    /* Darker teal for light mode */
-    --primary-foreground: 0 0% 98%;
-    --secondary: 280 100% 65%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 180 100% 40%;
-    --radius: 0.75rem;
-
-    /* Adjust neon colors for light mode visibility if needed, or keep them vibrant */
-    --surface-1: #ffffff;
-    --surface-2: #f8f9fa;
-    --surface-3: #f1f3f5;
-    --surface-4: #e9ecef;
-    --surface-border: #dee2e6;
+    --border: 48 30% 98%;
+    --input: 0 0% 15%;
+    --ring: 48 30% 98%;
   }
 }
 
@@ -114,19 +88,6 @@
   body {
     @apply bg-background text-foreground font-inter antialiased;
     min-height: 100vh;
-  }
-
-  .dark body {
-    background: linear-gradient(180deg, #050508 0%, #0a0a12 50%, #08080f 100%);
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  ::selection {
-    background: rgba(0, 255, 255, 0.3);
-    color: #fff;
   }
 }
 
@@ -143,302 +104,262 @@
     font-family: 'JetBrains Mono', monospace;
   }
 
-  /* Neon Card Styles */
-  .neon-card {
-    @apply relative overflow-hidden rounded-xl bg-card border border-border shadow-sm;
+  /* Neo Brutalism Utilities */
+  .neo-card {
+    @apply bg-white border-3 border-black shadow-neo rounded-lg transition-all duration-200;
   }
 
-  .dark .neon-card {
-    background: linear-gradient(135deg, rgba(15, 15, 24, 0.9) 0%, rgba(10, 10, 18, 0.95) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow:
-      0 4px 24px rgba(0, 0, 0, 0.4),
-      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  .neo-card:hover {
+    @apply shadow-neo-hover translate-x-[2px] translate-y-[2px];
   }
 
-  .dark .neon-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.3), transparent);
+  .neo-button {
+    @apply px-4 py-2 bg-neo-main border-3 border-black shadow-neo font-bold text-black rounded-lg active:shadow-none active:translate-x-[4px] active:translate-y-[4px] transition-all;
   }
 
-  .neon-card-cyan {
-    @apply border-cyan-500/20;
+  .neo-button-accent {
+    @apply bg-neo-accent text-white;
   }
 
-  .dark .neon-card-cyan {
-    border-color: rgba(0, 255, 255, 0.15);
-    box-shadow:
-      0 4px 24px rgba(0, 0, 0, 0.4),
-      0 0 40px rgba(0, 255, 255, 0.05),
-      inset 0 1px 0 rgba(0, 255, 255, 0.1);
+  .neo-input {
+    @apply border-3 border-black shadow-neo-sm rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2;
   }
 
-  .neon-card-purple {
-    @apply border-purple-500/20;
+  .neo-badge {
+    @apply px-2 py-1 border-2 border-black shadow-neo-sm text-xs font-bold rounded-md bg-white;
   }
 
-  .dark .neon-card-purple {
-    border-color: rgba(168, 85, 247, 0.15);
-    box-shadow:
-      0 4px 24px rgba(0, 0, 0, 0.4),
-      0 0 40px rgba(168, 85, 247, 0.05),
-      inset 0 1px 0 rgba(168, 85, 247, 0.1);
+  /* Black Neo Brutalism Theme Overrides */
+  .theme-black {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 7%;
+    /* #121212 */
+    --card-foreground: 0 0% 100%;
+    --border: 0 0% 100%;
+    background-color: #000000;
+    color: #ffffff;
+
+    /* Chart Colors Override */
+    --chart-text: #ffffff;
+    --chart-grid: #555555;
+    --chart-axis: #ffffff;
   }
 
-  .neon-card-green {
-    @apply border-green-500/20;
+  /* Cards and Containers should be slightly lighter than the black background */
+  .theme-black .bg-white,
+  .theme-black .neo-card,
+  .theme-black .bg-neo-bg {
+    background-color: #121212 !important;
   }
 
-  .dark .neon-card-green {
-    border-color: rgba(0, 255, 136, 0.15);
-    box-shadow:
-      0 4px 24px rgba(0, 0, 0, 0.4),
-      0 0 40px rgba(0, 255, 136, 0.05),
-      inset 0 1px 0 rgba(0, 255, 136, 0.1);
+  /* Inputs and specific elements can remain black or dark gray */
+  .theme-black input {
+    background-color: #000000 !important;
+    color: #ffffff !important;
   }
 
-  /* Glowing Text */
-  .text-glow-cyan {
-    color: #06b6d4;
-    /* Cyan-500 for light mode */
+  .theme-black .text-black {
+    color: #ffffff !important;
   }
 
-  .dark .text-glow-cyan {
-    color: #00ffff;
-    text-shadow: 0 0 10px rgba(0, 255, 255, 0.5), 0 0 30px rgba(0, 255, 255, 0.3);
+  /* Make secondary text lighter for better contrast on dark backgrounds */
+  .theme-black .text-gray-600,
+  .theme-black .text-muted-foreground {
+    color: #d4d4d4 !important;
   }
 
-  .text-glow-purple {
-    color: #9333ea;
-    /* Purple-600 */
+  .theme-black .border-black {
+    border-color: #ffffff !important;
   }
 
-  .dark .text-glow-purple {
-    color: #a855f7;
-    text-shadow: 0 0 10px rgba(168, 85, 247, 0.5), 0 0 30px rgba(168, 85, 247, 0.3);
+  /* Adjust shadows to be white/light gray */
+  .theme-black .shadow-neo {
+    box-shadow: 4px 4px 0px 0px #ffffff !important;
   }
 
-  .text-glow-green {
-    color: #16a34a;
-    /* Green-600 */
+  .theme-black .shadow-neo-sm {
+    box-shadow: 2px 2px 0px 0px #ffffff !important;
   }
 
-  .dark .text-glow-green {
-    color: #00ff88;
-    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5), 0 0 30px rgba(0, 255, 136, 0.3);
+  .theme-black .shadow-neo-lg {
+    box-shadow: 8px 8px 0px 0px #ffffff !important;
   }
 
-  /* Neon Borders */
-  .neon-border-cyan {
-    border: 1px solid rgba(6, 182, 212, 0.2);
+  .theme-black .shadow-\[2px_2px_0px_\#000\] {
+    box-shadow: 2px 2px 0px 0px #ffffff !important;
   }
 
-  .dark .neon-border-cyan {
-    border: 1px solid rgba(0, 255, 255, 0.2);
-    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1), inset 0 0 15px rgba(0, 255, 255, 0.05);
+  .theme-black .shadow-\[3px_3px_0px_\#000\] {
+    box-shadow: 3px 3px 0px 0px #ffffff !important;
   }
 
-  .neon-border-purple {
-    border: 1px solid rgba(147, 51, 234, 0.2);
+  .theme-black .shadow-\[4px_4px_0px_\#000\] {
+    box-shadow: 4px 4px 0px 0px #ffffff !important;
   }
 
-  .dark .neon-border-purple {
-    border: 1px solid rgba(168, 85, 247, 0.2);
-    box-shadow: 0 0 15px rgba(168, 85, 247, 0.1), inset 0 0 15px rgba(168, 85, 247, 0.05);
+  .theme-black .shadow-\[5px_5px_0px_\#000\] {
+    box-shadow: 5px 5px 0px 0px #ffffff !important;
   }
 
-  /* Dense Table Styles */
-  .dense-table {
-    @apply w-full text-sm;
+  .theme-black .shadow-\[6px_6px_0px_\#000\] {
+    box-shadow: 6px 6px 0px 0px #ffffff !important;
   }
 
-  .dense-table th {
-    @apply text-left py-2 px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground bg-muted/30 border-b border-border;
+  /* Invert icons/svgs if they are black */
+  .theme-black svg[stroke="#000"] {
+    stroke: #ffffff !important;
   }
 
-  .dark .dense-table th {
-    color: rgba(255, 255, 255, 0.4);
-    background: rgba(0, 0, 0, 0.3);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  .theme-black svg[fill="none"] circle[cx="12"][cy="12"][r="10"] {
+    stroke: #ffffff !important;
   }
 
-  .dense-table td {
-    @apply py-2.5 px-3 border-b border-border text-foreground;
+  /* Specific component fixes */
+  .theme-black .hover\:bg-gray-50:hover {
+    background-color: #1e1e1e !important;
   }
 
-  .dark .dense-table td {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  .theme-black .hover\:bg-gray-100:hover {
+    background-color: #2a2a2a !important;
   }
 
-  .dense-table tbody tr {
-    @apply transition-all duration-150;
-  }
-
-  .dense-table tbody tr:hover {
-    @apply bg-muted/50;
-  }
-
-  .dark .dense-table tbody tr:hover {
-    background: rgba(0, 255, 255, 0.03);
-  }
-
-  .dark .dense-table tbody tr:hover td {
-    border-bottom-color: rgba(0, 255, 255, 0.1);
-  }
-
-  /* Entity Badges */
-  .entity-badge {
-    @apply inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-medium;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .entity-badge-public {
-    background: rgba(0, 255, 255, 0.1);
-    border-color: rgba(0, 255, 255, 0.2);
-    color: #00ffff;
-  }
-
-  .entity-badge-private {
-    background: rgba(168, 85, 247, 0.1);
-    border-color: rgba(168, 85, 247, 0.2);
-    color: #a855f7;
-  }
-
-  .entity-badge-active {
-    background: rgba(0, 255, 136, 0.1);
-    border-color: rgba(0, 255, 136, 0.2);
-    color: #00ff88;
-  }
-
-  .entity-badge-warning {
-    background: rgba(255, 136, 0, 0.1);
-    border-color: rgba(255, 136, 0, 0.2);
-    color: #ff8800;
-  }
-
-  /* Progress Bars */
-  .neon-progress {
-    @apply h-1.5 rounded-full overflow-hidden;
-    background: rgba(255, 255, 255, 0.05);
-  }
-
-  .neon-progress-bar {
-    @apply h-full rounded-full transition-all duration-500;
-  }
-
-  /* Stat Cards */
-  .stat-card {
-    @apply relative p-4 rounded-xl overflow-hidden;
-    background: linear-gradient(135deg, rgba(15, 15, 24, 0.8) 0%, rgba(10, 10, 18, 0.9) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-  }
-
-  .stat-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 3px;
-    height: 100%;
-    background: var(--stat-color, #00ffff);
-    box-shadow: 0 0 20px var(--stat-color, #00ffff);
-  }
-
-  /* Scrollbar */
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 3px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
-  }
-
-  /* Animations */
-  @keyframes pulse-glow {
-
-    0%,
-    100% {
-      box-shadow: 0 0 5px currentColor, 0 0 10px currentColor;
-    }
-
-    50% {
-      box-shadow: 0 0 15px currentColor, 0 0 25px currentColor;
-    }
-  }
-
-  @keyframes float {
-
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  @keyframes scan-line {
-    0% {
-      transform: translateY(-100%);
-    }
-
-    100% {
-      transform: translateY(100vh);
-    }
-  }
-
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  /* Grid Pattern Background */
-  .grid-pattern {
+  /* Hero Section Grid Pattern for Black Theme */
+  .theme-black section.relative {
     background-image:
-      linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+      linear-gradient(to right, #555 1px, transparent 1px),
+      linear-gradient(to bottom, #555 1px, transparent 1px);
     background-size: 40px 40px;
+    background-color: #000000;
   }
 
-  /* Noise Texture */
-  .noise-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+  /* Make the grid fade out at the edges if desired, or keep it consistent */
+  .theme-black section.relative::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 0%, #000000 100%);
     pointer-events: none;
-    opacity: 0.015;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   }
 
-  /* Label styles */
-  .label-text {
-    @apply font-inter font-medium uppercase tracking-widest text-[10px];
-    color: rgba(255, 255, 255, 0.35);
+  /* Ensure text on top of grid is readable */
+  .theme-black h1,
+  .theme-black h2,
+  .theme-black h3,
+  .theme-black p,
+  .theme-black span {
+    z-index: 10;
+    position: relative;
   }
 
-  .metric-value {
-    @apply font-mono font-semibold tracking-tight;
+  /* Lighter text for better contrast */
+  .theme-black .text-gray-600,
+  .theme-black .text-muted-foreground {
+    color: #e5e5e5 !important;
+  }
+
+  /* Fix Hero subtitle background in black theme */
+  .theme-black section.relative p.border-l-4 {
+    background-color: rgba(20, 20, 20, 0.8) !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+
+  /* Node Detail Panel Fixes for Black Theme */
+  .theme-black .bg-gray-50,
+  .theme-black .bg-gray-100,
+  .theme-black .bg-blue-50,
+  .theme-black .bg-blue-50 {
+    background-color: #1a1a1a !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+
+  .theme-black .bg-green-50 {
+    background-color: #1a1a1a !important;
+    border-color: #ffffff !important;
+    color: #ffffff !important;
+  }
+
+  .theme-black code {
+    background-color: #1a1a1a !important;
+    color: #00FFFF !important;
+    /* Cyan for code */
+    border-color: #ffffff !important;
+  }
+
+  /* Vibrant Data Points for Black Theme - NO GREEN/YELLOW */
+  .theme-black .text-blue-600 {
+    color: #00FFFF !important;
+    /* Cyan */
+  }
+
+  .theme-black .text-green-600 {
+    color: #FF00FF !important;
+    /* Hot Pink instead of Green */
+  }
+
+  /* Table Row Hover - Neutral Dark Gray */
+  .theme-black tr.group:hover {
+    background-color: #222222 !important;
+  }
+
+  /* Badge Colors Overrides */
+  .theme-black .bg-neo-yellow {
+    background-color: #6BCB77 !important;
+    /* Neo Green for Private Online */
+    color: #000000 !important;
+    border-color: #ffffff !important;
+  }
+
+  .theme-black .bg-neo-main {
+    background-color: #3B82F6 !important;
+    /* Neo Blue for Public Online */
+    color: #ffffff !important;
+    /* White text on blue */
+    border-color: #ffffff !important;
+  }
+
+  /* Specific overrides for Node Detail stats */
+  .theme-black .bg-blue-50 p.font-mono {
+    color: #3B82F6 !important;
+  }
+
+  .theme-black .bg-green-50 p.font-mono {
+    color: #FF00FF !important;
+  }
+
+  /* Network Activity Stats in Node Detail */
+  .theme-black .grid-cols-3 .text-lg.font-mono {
+    color: #D000FF !important;
+    /* Electric Purple for Streams */
+  }
+
+  /* Storage Usage Bar Background */
+  .theme-black .bg-gray-200 {
+    background-color: #333 !important;
+  }
+
+  /* Usage Bar Colors */
+  .theme-black {
+    --usage-low: #3B82F6;
+    --usage-med: #FF00FF;
+    --usage-high: #FF6B6B;
+  }
+}
+
+/* Default Theme Grid Pattern */
+.app-container:not(.theme-black) {
+  background-color: #FFFDF5;
+  background-image: linear-gradient(#ffffff 4px, transparent 4px),
+    linear-gradient(90deg, #ffffff 4px, transparent 4px);
+  background-size: 60px 60px;
+}
+
+@layer base {
+  :root {
+    --usage-low: #6BCB77;
+    --usage-med: #FFD93D;
+    --usage-high: #FF6B6B;
   }
 }

@@ -16,23 +16,23 @@ import {
 import { BarChart3, PieChart as PieChartIcon, Globe } from 'lucide-react';
 import { formatBytes, truncateAddress } from '../hooks/usePodsData';
 
-const COLORS = ['#00ffff', '#00ff88', '#a855f7', '#ff8800', '#ff3366', '#ff00ff'];
+const COLORS = ['#000000', '#FF6B6B', '#4ECDC4', '#FFD93D', '#1A535C', '#F7FFF7'];
 
 const CustomTooltip = ({ active, payload, label, type }) => {
   if (!active || !payload || !payload.length) return null;
 
   return (
-    <div className="neon-card p-3 text-sm bg-card/95 border border-border shadow-lg">
+    <div className="bg-white border-2 border-black shadow-neo-sm p-3 text-sm">
       {type === 'bar' && (
         <>
-          <p className="font-mono text-xs text-muted-foreground mb-1">{label}</p>
-          <p className="font-semibold text-cyan-500">{formatBytes(payload[0]?.value)}</p>
+          <p className="font-mono font-bold text-xs text-gray-600 mb-1 uppercase">{label}</p>
+          <p className="font-black text-black">{formatBytes(payload[0]?.value)}</p>
         </>
       )}
       {type === 'pie' && (
         <>
-          <p className="font-semibold text-foreground">{payload[0]?.name}</p>
-          <p className="text-muted-foreground">
+          <p className="font-black text-black uppercase">{payload[0]?.payload?.fullVersion || payload[0]?.name}</p>
+          <p className="text-gray-600 font-bold text-xs">
             {payload[0]?.value} nodes ({((payload[0]?.value / payload[0]?.payload?.total) * 100).toFixed(1)}%)
           </p>
         </>
@@ -43,23 +43,23 @@ const CustomTooltip = ({ active, payload, label, type }) => {
 
 const ChartCard = ({ title, subtitle, icon: Icon, children, color = 'cyan' }) => {
   const colorStyles = {
-    cyan: { icon: 'text-cyan-500', bg: 'bg-cyan-500/10' },
-    purple: { icon: 'text-purple-500', bg: 'bg-purple-500/10' },
-    green: { icon: 'text-green-500', bg: 'bg-green-500/10' },
+    cyan: { bg: 'bg-neo-main' },
+    purple: { bg: 'bg-neo-accent' },
+    green: { bg: 'bg-neo-green' },
   };
 
   const style = colorStyles[color] || colorStyles.cyan;
 
   return (
-    <div className={`neon-card neon-card-${color} overflow-hidden`}>
-      <div className="p-4 border-b border-border">
+    <div className={`bg-white border-3 border-black shadow-neo rounded-lg overflow-hidden`}>
+      <div className="p-4 border-b-3 border-black bg-gray-50">
         <div className="flex items-center gap-3">
-          <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${style.bg}`}>
-            <Icon className={`w-4 h-4 ${style.icon}`} />
+          <div className={`w-10 h-10 rounded-md flex items-center justify-center border-2 border-black shadow-neo-sm ${style.bg}`}>
+            <Icon className={`w-5 h-5 text-black`} />
           </div>
           <div>
-            <h3 className="font-outfit font-semibold text-sm text-foreground">{title}</h3>
-            <p className="text-xs text-muted-foreground">{subtitle}</p>
+            <h3 className="font-outfit font-black text-lg text-black uppercase tracking-tight">{title}</h3>
+            <p className="text-xs font-bold text-gray-500 uppercase tracking-wide">{subtitle}</p>
           </div>
         </div>
       </div>
@@ -80,32 +80,38 @@ const StorageChart = ({ data }) => {
     }));
 
   if (chartData.length === 0) {
-    return <div className="h-64 flex items-center justify-center text-muted-foreground text-sm">No data available</div>;
+    return <div className="h-64 flex items-center justify-center text-gray-500 font-bold text-sm uppercase">No data available</div>;
   }
 
   return (
     <ResponsiveContainer width="100%" height={260}>
       <BarChart data={chartData} margin={{ top: 10, right: 10, left: 10, bottom: 40 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} />
+        <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" opacity={0.1} vertical={false} />
         <XAxis
           dataKey="name"
-          stroke="currentColor"
-          tick={{ fontSize: 10, fontFamily: 'JetBrains Mono', fill: 'currentColor', opacity: 0.5 }}
+          stroke="var(--chart-axis)"
+          tick={{ fontSize: 10, fontFamily: 'JetBrains Mono', fill: 'var(--chart-text)', fontWeight: 'bold' }}
           angle={-45}
           textAnchor="end"
           height={50}
+          tickLine={false}
+          axisLine={{ strokeWidth: 2 }}
         />
         <YAxis
-          stroke="currentColor"
-          tick={{ fontSize: 10, fontFamily: 'JetBrains Mono', fill: 'currentColor', opacity: 0.5 }}
+          stroke="var(--chart-axis)"
+          tick={{ fontSize: 10, fontFamily: 'JetBrains Mono', fill: 'var(--chart-text)', fontWeight: 'bold' }}
           tickFormatter={(value) => formatBytes(value)}
+          tickLine={false}
+          axisLine={{ strokeWidth: 2 }}
         />
-        <Tooltip content={<CustomTooltip type="bar" />} />
+        <Tooltip content={<CustomTooltip type="bar" />} cursor={{ fill: 'rgba(0,0,0,0.05)' }} />
         <Bar
           dataKey="storage"
-          fill="#06b6d4"
-          radius={[4, 4, 0, 0]}
+          fill="#4ECDC4"
+          radius={[0, 0, 0, 0]}
           maxBarSize={40}
+          stroke="var(--chart-axis)"
+          strokeWidth={2}
         />
       </BarChart>
     </ResponsiveContainer>
@@ -117,11 +123,16 @@ const VersionChart = ({ data }) => {
   const total = Object.values(versionDist).reduce((a, b) => a + b, 0);
 
   const chartData = Object.entries(versionDist)
-    .map(([version, count]) => ({ name: version, value: count, total }))
+    .map(([version, count]) => ({
+      name: version.length > 20 ? version.substring(0, 20) + '...' : version,
+      fullVersion: version,
+      value: count,
+      total
+    }))
     .sort((a, b) => b.value - a.value);
 
   if (chartData.length === 0) {
-    return <div className="h-64 flex items-center justify-center text-muted-foreground text-sm">No data available</div>;
+    return <div className="h-64 flex items-center justify-center text-gray-500 font-bold text-sm uppercase">No data available</div>;
   }
 
   return (
@@ -131,10 +142,12 @@ const VersionChart = ({ data }) => {
           data={chartData}
           cx="50%"
           cy="50%"
-          innerRadius={50}
-          outerRadius={80}
-          paddingAngle={2}
+          innerRadius={60}
+          outerRadius={90}
+          paddingAngle={0}
           dataKey="value"
+          stroke="var(--chart-axis)"
+          strokeWidth={2}
         >
           {chartData.map((entry, index) => (
             <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />
@@ -144,7 +157,8 @@ const VersionChart = ({ data }) => {
         <Legend
           verticalAlign="bottom"
           height={36}
-          formatter={(value) => <span className="text-xs text-muted-foreground">{value}</span>}
+          formatter={(value) => <span className="text-xs font-bold uppercase ml-1" style={{ color: 'var(--chart-text)' }}>{value}</span>}
+          iconType="square"
         />
       </PieChart>
     </ResponsiveContainer>
@@ -166,31 +180,31 @@ const LocationChart = ({ data }) => {
     .slice(0, 10);
 
   if (pods.length === 0) {
-    return <div className="h-64 flex items-center justify-center text-muted-foreground text-sm">No data available</div>;
+    return <div className="h-64 flex items-center justify-center text-gray-500 font-bold text-sm uppercase">No data available</div>;
   }
 
   return (
     <ResponsiveContainer width="100%" height={260}>
       <BarChart data={chartData} margin={{ top: 10, right: 10, left: 10, bottom: 40 }}>
-        <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" opacity={0.5} />
+        <CartesianGrid strokeDasharray="3 3" stroke="var(--chart-grid)" opacity={0.1} vertical={false} />
         <XAxis
           dataKey="name"
-          stroke="currentColor"
-          tick={{ fontSize: 10, fontFamily: 'JetBrains Mono', fill: 'currentColor', opacity: 0.5 }}
+          stroke="var(--chart-axis)"
+          tick={{ fontSize: 10, fontFamily: 'JetBrains Mono', fill: 'var(--chart-text)', fontWeight: 'bold' }}
           angle={-45}
           textAnchor="end"
           height={50}
+          tickLine={false}
+          axisLine={{ strokeWidth: 2 }}
         />
         <YAxis
-          stroke="currentColor"
-          tick={{ fontSize: 10, fontFamily: 'JetBrains Mono', fill: 'currentColor', opacity: 0.5 }}
+          stroke="var(--chart-axis)"
+          tick={{ fontSize: 10, fontFamily: 'JetBrains Mono', fill: 'var(--chart-text)', fontWeight: 'bold' }}
+          tickLine={false}
+          axisLine={{ strokeWidth: 2 }}
         />
-        <Tooltip
-          contentStyle={{ background: 'rgba(10,10,18,0.95)', border: '1px solid rgba(0,255,136,0.2)', borderRadius: '8px' }}
-          labelStyle={{ color: '#fff' }}
-          cursor={{ fill: 'rgba(0, 255, 136, 0.05)' }}
-        />
-        <Bar dataKey="count" fill="#00ff88" radius={[4, 4, 0, 0]} maxBarSize={40} />
+        <Tooltip content={<CustomTooltip type="bar" />} cursor={{ fill: 'rgba(0,0,0,0.05)' }} />
+        <Bar dataKey="count" fill="#FFD93D" radius={[0, 0, 0, 0]} maxBarSize={40} stroke="var(--chart-axis)" strokeWidth={2} />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -198,7 +212,7 @@ const LocationChart = ({ data }) => {
 
 const Charts = ({ data, loading }) => {
   return (
-    <section id="analytics" className="py-16 px-4 sm:px-6 lg:px-8">
+    <section id="analytics" className="py-16 px-4 sm:px-6 lg:px-8 bg-neo-bg">
       <div className="max-w-[1600px] mx-auto">
         {/* Section Header */}
         <motion.div
@@ -208,17 +222,17 @@ const Charts = ({ data, loading }) => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <div className="w-10 h-10 rounded-lg flex items-center justify-center bg-green-500/10 border border-green-500/20">
-            <BarChart3 className="w-5 h-5 text-green-500" />
+          <div className="w-12 h-12 rounded-lg flex items-center justify-center bg-neo-green border-3 border-black shadow-neo-sm">
+            <BarChart3 className="w-6 h-6 text-black" />
           </div>
           <div>
-            <h2 className="font-outfit font-bold text-2xl text-foreground">Network Analytics</h2>
-            <p className="text-sm text-muted-foreground">Performance and distribution insights</p>
+            <h2 className="font-outfit font-black text-3xl text-black uppercase">Network Analytics</h2>
+            <p className="text-sm font-bold text-gray-600">PERFORMANCE AND DISTRIBUTION INSIGHTS</p>
           </div>
         </motion.div>
 
         {/* Charts Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -226,7 +240,7 @@ const Charts = ({ data, loading }) => {
             transition={{ duration: 0.4 }}
           >
             <ChartCard title="Storage Usage" subtitle="Top 10 nodes by storage" icon={BarChart3} color="cyan">
-              {loading && !data ? <div className="h-64 bg-white/5 rounded animate-pulse" /> : <StorageChart data={data} />}
+              {loading && !data ? <div className="h-64 bg-gray-200 rounded animate-pulse" /> : <StorageChart data={data} />}
             </ChartCard>
           </motion.div>
 
@@ -237,7 +251,7 @@ const Charts = ({ data, loading }) => {
             transition={{ duration: 0.4, delay: 0.1 }}
           >
             <ChartCard title="Version Distribution" subtitle="Software versions" icon={PieChartIcon} color="purple">
-              {loading && !data ? <div className="h-64 bg-white/5 rounded animate-pulse" /> : <VersionChart data={data} />}
+              {loading && !data ? <div className="h-64 bg-gray-200 rounded animate-pulse" /> : <VersionChart data={data} />}
             </ChartCard>
           </motion.div>
 
@@ -248,7 +262,7 @@ const Charts = ({ data, loading }) => {
             transition={{ duration: 0.4, delay: 0.2 }}
           >
             <ChartCard title="Location Distribution" subtitle="Nodes by country" icon={Globe} color="green">
-              {loading && !data ? <div className="h-64 bg-white/5 rounded animate-pulse" /> : <LocationChart data={data} />}
+              {loading && !data ? <div className="h-64 bg-gray-200 rounded animate-pulse" /> : <LocationChart data={data} />}
             </ChartCard>
           </motion.div>
         </div>

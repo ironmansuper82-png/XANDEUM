@@ -117,8 +117,7 @@ const NodeDetail = ({ node, isOpen, onClose }) => {
         <>
           {/* Backdrop */}
           <motion.div
-            className="fixed inset-0 z-50"
-            style={{ background: 'rgba(0, 0, 0, 0.7)', backdropFilter: 'blur(4px)' }}
+            className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -127,7 +126,7 @@ const NodeDetail = ({ node, isOpen, onClose }) => {
 
           {/* Panel */}
           <motion.div
-            className="fixed right-0 top-0 h-full w-full max-w-md z-50 overflow-y-auto bg-card border-l border-border"
+            className="fixed right-0 top-0 h-full w-full max-w-md z-50 overflow-y-auto bg-white border-l-4 border-black shadow-[-10px_0_0_rgba(0,0,0,0.2)]"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -135,89 +134,89 @@ const NodeDetail = ({ node, isOpen, onClose }) => {
             data-testid="node-detail-panel"
           >
             {/* Header */}
-            <div className="sticky top-0 z-10 p-5 border-b border-border bg-card/90 backdrop-blur-md">
+            <div className="sticky top-0 z-10 p-5 border-b-4 border-black bg-white">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: node.is_public ? 'rgba(0, 255, 255, 0.1)' : 'rgba(168, 85, 247, 0.1)', border: `1px solid ${node.is_public ? 'rgba(0, 255, 255, 0.2)' : 'rgba(168, 85, 247, 0.2)'}` }}>
-                    <Server className="w-5 h-5" style={{ color: node.is_public ? '#00ffff' : '#a855f7' }} />
+                  <div className={`w-12 h-12 rounded-none flex items-center justify-center border-2 border-black shadow-[4px_4px_0px_#000] ${node.is_public ? 'bg-[#FF6B6B]' : 'bg-[#4ECDC4]'}`}>
+                    <Server className="w-6 h-6 text-black" />
                   </div>
                   <div>
-                    <h2 className="font-outfit font-bold text-lg text-foreground">Node Details</h2>
-                    <span className={`entity-badge ${node.is_public ? 'entity-badge-public' : 'entity-badge-private'}`}>
+                    <h2 className="font-outfit font-black text-2xl text-black uppercase">Node Details</h2>
+                    <span className={`inline-block px-2 py-0.5 text-xs font-bold border-2 border-black shadow-[2px_2px_0px_#000] uppercase ${node.is_public ? 'bg-[#FF6B6B] text-black' : 'bg-[#4ECDC4] text-black'}`}>
                       {node.is_public ? 'Public' : 'Private'}
                     </span>
                   </div>
                 </div>
-                <Button variant="ghost" size="icon" onClick={onClose} className="w-8 h-8" data-testid="close-detail-btn">
-                  <X className="w-5 h-5 text-muted-foreground" />
+                <Button variant="ghost" size="icon" onClick={onClose} className="w-10 h-10 border-2 border-black text-black hover:bg-black hover:text-white rounded-none transition-colors" data-testid="close-detail-btn">
+                  <X className="w-6 h-6" />
                 </Button>
               </div>
             </div>
 
-            <div className="p-5 space-y-5">
+            <div className="p-5 space-y-6 bg-neo-bg min-h-full">
               {/* Pubkey */}
-              <div className="neon-card p-4">
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-2">Public Key</p>
+              <div className="bg-white border-3 border-black shadow-neo p-4">
+                <p className="text-xs font-black uppercase tracking-widest text-black mb-2 border-b-2 border-black pb-1">Public Key</p>
                 <div className="flex items-center gap-2">
-                  <code className="flex-1 text-xs font-mono p-2.5 rounded-lg break-all bg-muted/30 text-cyan-500">
+                  <code className="flex-1 text-xs font-mono font-bold p-3 border-2 border-black bg-gray-100 text-black break-all">
                     {node.pubkey}
                   </code>
-                  <Button variant="ghost" size="icon" className="w-8 h-8" onClick={() => copyToClipboard(node.pubkey, 'pubkey')} data-testid="copy-full-pubkey">
-                    {copied === 'pubkey' ? <Check className="w-4 h-4 text-green-400" /> : <Copy className="w-4 h-4 text-muted-foreground" />}
+                  <Button variant="ghost" size="icon" className="w-10 h-10 border-2 border-black text-black hover:bg-black hover:text-white rounded-none transition-colors" onClick={() => copyToClipboard(node.pubkey, 'pubkey')} data-testid="copy-full-pubkey">
+                    {copied === 'pubkey' ? <Check className="w-5 h-5 text-green-500" /> : <Copy className="w-5 h-5" />}
                   </Button>
                 </div>
               </div>
 
               {/* Real-time Stats */}
               {loadingStats && !nodeStats && (
-                <div className="neon-card p-4 flex items-center justify-center py-8">
-                  <div className="w-6 h-6 border-2 border-cyan-500/30 border-t-cyan-500 rounded-full animate-spin" />
+                <div className="bg-white border-3 border-black shadow-neo p-8 flex items-center justify-center">
+                  <div className="w-8 h-8 border-4 border-black border-t-transparent rounded-full animate-spin" />
                 </div>
               )}
 
               {nodeStats && (
                 <>
                   {isStatsEmpty(nodeStats) && (
-                    <div className="neon-card p-4 mb-5 text-center border-dashed border-border bg-muted/5">
+                    <div className="bg-white border-3 border-black shadow-neo p-4 mb-5 text-center border-dashed">
                       <div className="flex items-center justify-center gap-2 mb-1">
-                        <Lock className="w-4 h-4 text-muted-foreground" />
-                        <h3 className="text-sm font-bold text-foreground">Private Node</h3>
+                        <Lock className="w-5 h-5 text-black" />
+                        <h3 className="text-lg font-black text-black uppercase">Private Node</h3>
                       </div>
-                      <p className="text-xs text-muted-foreground">No real-time data available</p>
+                      <p className="text-sm font-bold text-gray-600 uppercase">No real-time data available</p>
                     </div>
                   )}
 
                   {/* System Resources */}
-                  <div className="neon-card p-4">
-                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-3">System Resources</p>
+                  <div className="bg-white border-3 border-black shadow-neo p-4">
+                    <p className="text-xs font-black uppercase tracking-widest text-black mb-4 border-b-2 border-black pb-1">System Resources</p>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <p className="text-xs text-muted-foreground mb-1">CPU Usage</p>
+                        <p className="text-xs font-bold text-gray-600 mb-1 uppercase">CPU Usage</p>
                         <div className="flex items-end gap-2">
-                          <span className="text-lg font-mono font-bold text-foreground">
+                          <span className="text-2xl font-mono font-black text-black">
                             {nodeStats.cpu_percent.toFixed(1)}%
                           </span>
                         </div>
-                        <div className="h-1.5 w-full bg-muted/20 rounded-full mt-2 overflow-hidden">
+                        <div className="h-3 w-full bg-gray-200 border-2 border-black mt-2 overflow-hidden">
                           <div
-                            className="h-full bg-cyan-500 rounded-full transition-all duration-500"
+                            className="h-full bg-[#FF6B6B]"
                             style={{ width: `${Math.min(nodeStats.cpu_percent, 100)}%` }}
                           />
                         </div>
                       </div>
                       <div>
-                        <p className="text-xs text-muted-foreground mb-1">RAM Usage</p>
+                        <p className="text-xs font-bold text-gray-600 mb-1 uppercase">RAM Usage</p>
                         <div className="flex items-end gap-2">
-                          <span className="text-lg font-mono font-bold text-foreground">
+                          <span className="text-2xl font-mono font-black text-black">
                             {formatBytes(nodeStats.ram_used)}
                           </span>
-                          <span className="text-[10px] text-muted-foreground mb-1">
+                          <span className="text-[10px] font-bold text-gray-500 mb-1 uppercase">
                             / {formatBytes(nodeStats.ram_total)}
                           </span>
                         </div>
-                        <div className="h-1.5 w-full bg-muted/20 rounded-full mt-2 overflow-hidden">
+                        <div className="h-3 w-full bg-gray-200 border-2 border-black mt-2 overflow-hidden">
                           <div
-                            className="h-full bg-purple-500 rounded-full transition-all duration-500"
+                            className="h-full bg-[#4ECDC4]"
                             style={{ width: `${nodeStats.ram_total > 0 ? (nodeStats.ram_used / nodeStats.ram_total) * 100 : 0}%` }}
                           />
                         </div>
@@ -226,39 +225,39 @@ const NodeDetail = ({ node, isOpen, onClose }) => {
                   </div>
 
                   {/* Network Activity */}
-                  <div className="neon-card p-4">
-                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-3">Network Activity</p>
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="text-center p-2 rounded bg-muted/10">
-                        <p className="text-[10px] text-muted-foreground mb-1">Active Streams</p>
-                        <p className="text-sm font-mono font-bold text-foreground">{nodeStats.active_streams}</p>
+                  <div className="bg-white border-3 border-black shadow-neo p-4">
+                    <p className="text-xs font-black uppercase tracking-widest text-black mb-4 border-b-2 border-black pb-1">Network Activity</p>
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="text-center p-2 border-2 border-black bg-gray-50 shadow-neo-sm">
+                        <p className="text-[10px] font-bold text-gray-600 mb-1 uppercase">Streams</p>
+                        <p className="text-lg font-mono font-black text-black">{nodeStats.active_streams}</p>
                       </div>
-                      <div className="text-center p-2 rounded bg-muted/10">
-                        <p className="text-[10px] text-muted-foreground mb-1">Packets In</p>
-                        <p className="text-sm font-mono font-bold text-green-400">{nodeStats.packets_received.toLocaleString()}</p>
+                      <div className="text-center p-2 border-2 border-black bg-gray-50 shadow-neo-sm overflow-hidden">
+                        <p className="text-[10px] font-bold text-gray-600 mb-1 uppercase">Packets In</p>
+                        <p className="text-sm font-mono font-black text-green-600 truncate" title={nodeStats.packets_received.toLocaleString()}>{nodeStats.packets_received.toLocaleString()}</p>
                       </div>
-                      <div className="text-center p-2 rounded bg-muted/10">
-                        <p className="text-[10px] text-muted-foreground mb-1">Packets Out</p>
-                        <p className="text-sm font-mono font-bold text-cyan-400">{nodeStats.packets_sent.toLocaleString()}</p>
+                      <div className="text-center p-2 border-2 border-black bg-gray-50 shadow-neo-sm overflow-hidden">
+                        <p className="text-[10px] font-bold text-gray-600 mb-1 uppercase">Packets Out</p>
+                        <p className="text-sm font-mono font-black text-blue-600 truncate" title={nodeStats.packets_sent.toLocaleString()}>{nodeStats.packets_sent.toLocaleString()}</p>
                       </div>
                     </div>
                   </div>
 
                   {/* File System */}
-                  <div className="neon-card p-4">
-                    <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-3">File System</p>
-                    <div className="space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="text-xs text-muted-foreground">File Size</span>
-                        <span className="text-xs font-mono text-foreground">{formatBytes(nodeStats.file_size)}</span>
+                  <div className="bg-white border-3 border-black shadow-neo p-4">
+                    <p className="text-xs font-black uppercase tracking-widest text-black mb-4 border-b-2 border-black pb-1">File System</p>
+                    <div className="space-y-3">
+                      <div className="flex justify-between items-center border-b border-gray-200 pb-2">
+                        <span className="text-xs font-bold text-gray-600 uppercase">File Size</span>
+                        <span className="text-sm font-mono font-black text-black">{formatBytes(nodeStats.file_size)}</span>
+                      </div>
+                      <div className="flex justify-between items-center border-b border-gray-200 pb-2">
+                        <span className="text-xs font-bold text-gray-600 uppercase">Total Pages</span>
+                        <span className="text-sm font-mono font-black text-black">{nodeStats.total_pages}</span>
                       </div>
                       <div className="flex justify-between items-center">
-                        <span className="text-xs text-muted-foreground">Total Pages</span>
-                        <span className="text-xs font-mono text-foreground">{nodeStats.total_pages}</span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-xs text-muted-foreground">Current Index</span>
-                        <span className="text-xs font-mono text-foreground">{nodeStats.current_index}</span>
+                        <span className="text-xs font-bold text-gray-600 uppercase">Current Index</span>
+                        <span className="text-sm font-mono font-black text-black">{nodeStats.current_index}</span>
                       </div>
                     </div>
                   </div>
@@ -266,37 +265,36 @@ const NodeDetail = ({ node, isOpen, onClose }) => {
               )}
 
               {/* Storage Usage */}
-              <div className="neon-card p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground">Storage Usage</p>
-                  <span className="font-mono text-xl font-bold" style={{ color: usageColor }}>
+              <div className="bg-white border-3 border-black shadow-neo p-4">
+                <div className="flex items-center justify-between mb-3 border-b-2 border-black pb-2">
+                  <p className="text-xs font-black uppercase tracking-widest text-black">Storage Usage</p>
+                  <span className="font-mono text-2xl font-black text-black">
                     {formatPercentage(node.storage_usage_percent)}
                   </span>
                 </div>
-                <div className="h-2 rounded-full overflow-hidden mb-4 bg-muted/20">
+                <div className="h-4 w-full bg-gray-200 border-2 border-black mb-4 overflow-hidden">
                   <motion.div
-                    className="h-full rounded-full"
-                    style={{ background: usageColor, boxShadow: `0 0 10px ${usageColor}` }}
+                    className="h-full bg-[#FFD93D] border-r-2 border-black"
                     initial={{ width: 0 }}
                     animate={{ width: `${usagePercent}%` }}
                     transition={{ duration: 0.8, ease: 'easeOut' }}
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 rounded-lg bg-cyan-500/5 border border-cyan-500/10">
-                    <p className="text-[10px] text-muted-foreground mb-0.5">Used</p>
-                    <p className="font-mono font-semibold text-cyan-400">{formatBytes(node.storage_used)}</p>
+                  <div className="p-3 border-2 border-black bg-blue-50 shadow-neo-sm">
+                    <p className="text-[10px] font-bold text-gray-600 mb-0.5 uppercase">Used</p>
+                    <p className="font-mono font-black text-black">{formatBytes(node.storage_used)}</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-green-500/5 border border-green-500/10">
-                    <p className="text-[10px] text-muted-foreground mb-0.5">Committed</p>
-                    <p className="font-mono font-semibold text-green-400">{formatBytes(node.storage_committed)}</p>
+                  <div className="p-3 border-2 border-black bg-green-50 shadow-neo-sm">
+                    <p className="text-[10px] font-bold text-gray-600 mb-0.5 uppercase">Committed</p>
+                    <p className="font-mono font-black text-black">{formatBytes(node.storage_committed)}</p>
                   </div>
                 </div>
               </div>
 
               {/* Connection Details */}
-              <div className="neon-card p-4">
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground mb-3">Connection Details</p>
+              <div className="bg-white border-3 border-black shadow-neo p-4 mb-10">
+                <p className="text-xs font-black uppercase tracking-widest text-black mb-4 border-b-2 border-black pb-1">Connection Details</p>
                 <div className="space-y-3">
                   {[
                     { icon: Globe, label: 'Address', value: node.address, copyable: true },
@@ -305,16 +303,16 @@ const NodeDetail = ({ node, isOpen, onClose }) => {
                     { icon: Activity, label: 'Version', value: node.version },
                     { icon: Server, label: 'Last Seen', value: formatRelativeTime(node.last_seen_timestamp) },
                   ].map(({ icon: Icon, label, value, copyable }) => (
-                    <div key={label} className="flex items-center justify-between py-2 border-b border-border last:border-0">
+                    <div key={label} className="flex items-center justify-between py-2 border-b border-gray-200 last:border-0">
                       <div className="flex items-center gap-2">
-                        <Icon className="w-4 h-4 text-muted-foreground" />
-                        <span className="text-xs text-muted-foreground">{label}</span>
+                        <Icon className="w-4 h-4 text-black" />
+                        <span className="text-xs font-bold text-gray-600 uppercase">{label}</span>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono text-foreground">{value}</span>
+                        <span className="text-xs font-mono font-bold text-black">{value}</span>
                         {copyable && (
-                          <button onClick={() => copyToClipboard(value, label)} className="p-1 hover:bg-muted/10 rounded">
-                            {copied === label ? <Check className="w-3 h-3 text-green-400" /> : <Copy className="w-3 h-3 text-muted-foreground" />}
+                          <button onClick={() => copyToClipboard(value, label)} className="p-1 hover:bg-gray-200 border border-transparent hover:border-black transition-all">
+                            {copied === label ? <Check className="w-3 h-3 text-green-600" /> : <Copy className="w-3 h-3 text-black" />}
                           </button>
                         )}
                       </div>
@@ -323,10 +321,10 @@ const NodeDetail = ({ node, isOpen, onClose }) => {
                   {node.city && node.country && (
                     <div className="flex items-center justify-between py-2">
                       <div className="flex items-center gap-2">
-                        <MapPin className="w-4 h-4 text-muted-foreground" />
-                        <span className="text-xs text-muted-foreground">Location</span>
+                        <MapPin className="w-4 h-4 text-black" />
+                        <span className="text-xs font-bold text-gray-600 uppercase">Location</span>
                       </div>
-                      <span className="text-xs text-foreground">{node.city}, {node.country}</span>
+                      <span className="text-xs font-bold text-black uppercase">{node.city}, {node.country}</span>
                     </div>
                   )}
                 </div>

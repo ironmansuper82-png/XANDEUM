@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Github, MessageCircle, Twitter, Globe, Zap } from 'lucide-react';
+import { ExternalLink, Github, MessageCircle, Twitter, Globe } from 'lucide-react';
 
 const footerLinks = [
   {
@@ -36,7 +36,7 @@ const socialLinks = [
 
 const Footer = () => {
   return (
-    <footer className="relative border-t border-border bg-card">
+    <footer className="relative border-t-3 border-black bg-neo-bg">
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand Column */}
@@ -48,31 +48,30 @@ const Footer = () => {
             transition={{ duration: 0.5 }}
           >
             <div className="flex items-center gap-2.5 mb-5">
-              <div className="w-8 h-8 rounded-lg flex items-center justify-center">
-                <img src="/logo.png" alt="Xandeum Logo" className="w-8 h-8 object-contain" />
+              <div className="w-10 h-10 flex items-center justify-center border-3 border-black bg-neo-main shadow-neo-sm rounded-md">
+                <img src="/logo.png" alt="Xandeum Logo" className="w-6 h-6 object-contain" />
               </div>
               <div className="flex items-baseline gap-1">
-                <span className="font-outfit font-bold text-lg text-white">Xandeum</span>
-                <span className="text-cyan-400 font-outfit font-medium text-sm">Explorer</span>
+                <span className="font-outfit font-black text-xl text-black uppercase tracking-tighter">Xandeum</span>
+                <span className="bg-black text-white px-1.5 py-0.5 text-xs font-bold uppercase transform -rotate-2">Explorer</span>
               </div>
             </div>
 
-            <p className="text-sm text-gray-500 leading-relaxed mb-5 max-w-xs">
+            <p className="text-sm font-medium text-black leading-relaxed mb-5 max-w-xs border-l-2 border-black pl-3">
               Real-time analytics dashboard for monitoring the Xandeum pNode network.
             </p>
 
             {/* Social Links */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               {socialLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg flex items-center justify-center text-gray-500 hover:text-white transition-all"
-                  style={{ background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.06)' }}
+                  className="w-10 h-10 rounded-md flex items-center justify-center text-black border-2 border-black bg-white hover:bg-neo-yellow hover:shadow-neo-sm transition-all"
                 >
-                  <link.icon className="w-4 h-4" />
+                  <link.icon className="w-5 h-5" />
                 </a>
               ))}
             </div>
@@ -87,7 +86,7 @@ const Footer = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: (index + 1) * 0.1 }}
             >
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">{column.title}</h3>
+              <h3 className="text-xs font-black uppercase tracking-widest text-black mb-4 bg-neo-accent inline-block px-2 py-1 border-2 border-black shadow-neo-sm transform -rotate-1">{column.title}</h3>
               <ul className="space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.name}>
@@ -95,7 +94,7 @@ const Footer = () => {
                       href={link.href}
                       target={link.href.startsWith('http') ? '_blank' : undefined}
                       rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="text-sm text-gray-500 hover:text-white transition-colors inline-flex items-center gap-1 group"
+                      className="text-sm font-bold text-gray-600 hover:text-black hover:underline decoration-2 underline-offset-2 transition-colors inline-flex items-center gap-1 group"
                     >
                       {link.name}
                       {link.href.startsWith('http') && (
@@ -111,23 +110,23 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <motion.div
-          className="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4"
+          className="mt-10 pt-6 border-t-2 border-black/10 flex flex-col sm:flex-row items-center justify-between gap-4"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.4 }}
         >
           <div className="flex flex-col gap-1">
-            <p className="text-xs text-gray-600">
+            <p className="text-xs font-bold text-gray-600">
               © {new Date().getFullYear()} Xandeum Network. All rights reserved.
             </p>
-            <p className="text-[10px] text-gray-700 font-mono">
-              Community Build
+            <p className="text-[10px] text-black font-mono bg-neo-green inline-block px-1 border border-black w-fit">
+              COMMUNITY BUILD
             </p>
           </div>
           <div className="flex items-center gap-4">
-            <a href="https://www.xandeum.network/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-600 hover:text-white transition-colors">Privacy</a>
-            <a href="https://www.xandeum.network/termsofservice" target="_blank" rel="noopener noreferrer" className="text-xs text-gray-600 hover:text-white transition-colors">Terms</a>
+            <a href="https://www.xandeum.network/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-gray-600 hover:text-black transition-colors">Privacy</a>
+            <a href="https://www.xandeum.network/termsofservice" target="_blank" rel="noopener noreferrer" className="text-xs font-bold text-gray-600 hover:text-black transition-colors">Terms</a>
           </div>
         </motion.div>
       </div>
